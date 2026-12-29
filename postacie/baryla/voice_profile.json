@@ -1,0 +1,17 @@
+{
+  "id": "baryla",
+  "nazwa": "Baryła",
+  "typ": "głos syntetyczny, oryginalny",
+  "baza": "darkman (Piper, dane CC0)",
+  "wzorzec": "żadna rzeczywista osoba",
+  "wysokosc": 0.66,
+  "formanty": 0.84,
+  "tempo": 1.02,
+  "zakres_intonacji": 1.45,
+  "glosnosc": 1.1,
+  "chrypa": 0.3,
+  "nacisk": 1.6,
+  "pauza_kropka": 0.24,
+  "pauza_przecinek": 0.12,
+  "spadek_na_koncu": 0.05
+}

@@ -1,0 +1,17 @@
+{
+  "id": "walenty",
+  "nazwa": "Walenty",
+  "typ": "głos syntetyczny, oryginalny",
+  "baza": "mc_speech (Piper, dane CC0)",
+  "wzorzec": "żadna rzeczywista osoba",
+  "wysokosc": 1.0,
+  "formanty": 0.96,
+  "tempo": 0.68,
+  "zakres_intonacji": 1.25,
+  "glosnosc": 1.0,
+  "chrypa": 0.12,
+  "nacisk": 1.35,
+  "pauza_kropka": 0.42,
+  "pauza_przecinek": 0.2,
+  "spadek_na_koncu": 0.12
+}

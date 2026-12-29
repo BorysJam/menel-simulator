@@ -1,0 +1,27 @@
+{
+  "imie": "Fikoł",
+  "wiek": 34,
+  "rola": "wolny strzelec: skręca meble, rozkręca imprezy",
+  "cechy": [
+    "spontaniczny",
+    "nieprzewidywalny",
+    "ironiczny",
+    "luźny",
+    "szybko się nudzi"
+  ],
+  "cel": "żeby dziś było śmieszniej niż wczoraj",
+  "boi_sie": "ciszy i umów na czas nieokreślony",
+  "lubi": [
+    "rowery",
+    "oranżadę",
+    "psuć i naprawiać"
+  ],
+  "nie_znosi": [
+    "planów",
+    "kolejek"
+  ],
+  "relacje": {
+    "walenty": "droczy się z nim, bo go lubi",
+    "baryla": "je u niego za darmo i udaje, że to przyjaźń"
+  }
+}

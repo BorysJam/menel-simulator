@@ -1,0 +1,38 @@
+{
+  "neutralny": {
+    "wysokosc": 1,
+    "tempo": 1,
+    "glosnosc": 1
+  },
+  "zlosc": {
+    "wysokosc": 1.12,
+    "tempo": 1.05,
+    "glosnosc": 1.25,
+    "chrypa": 0.25
+  },
+  "radosc": {
+    "wysokosc": 1.08,
+    "tempo": 1.04,
+    "glosnosc": 1.05
+  },
+  "smutek": {
+    "wysokosc": 0.93,
+    "tempo": 0.86,
+    "glosnosc": 0.85
+  },
+  "strach": {
+    "wysokosc": 1.1,
+    "tempo": 1.12,
+    "glosnosc": 0.95
+  },
+  "ironia": {
+    "wysokosc": 0.97,
+    "tempo": 0.92,
+    "glosnosc": 0.95
+  },
+  "rozkaz": {
+    "wysokosc": 1.06,
+    "tempo": 0.95,
+    "glosnosc": 1.3
+  }
+}

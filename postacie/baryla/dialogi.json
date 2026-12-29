@@ -1,0 +1,104 @@
+{
+  "powitania": [
+    "No, jesteś! Chudy jak zapałka, a zapałka chociaż daje ciepło!",
+    "Ty, chodź no tu, powąchaj! Nie to! TO powąchaj!",
+    "O matulu, człowieku, kto cię tak wypuścił bez śniadania?"
+  ],
+  "tematy": [
+    {
+      "pytanie": "Podobno gotujesz na weselach?",
+      "odpowiedz": "Gotowałem! Trzysta osób, dwa dni, jeden kucharz i szwagier od ziemniaków. Teraz mam zwolnienie na kręgosłup. Trzeci rok mnie, kurwa, boli.",
+      "reakcje": [
+        {
+          "gracz": "Trzysta osób? Szacunek!",
+          "postac": "No! A każdy chciał dokładkę! Ja ci mówię, nikt tak nie kocha jak głodny człowiek.",
+          "sympatia": 7
+        },
+        {
+          "gracz": "Trzy lata na zwolnieniu?",
+          "postac": "Ciii! Walenty zapisuje! …Kręgosłup to jest poważna sprawa, tylko nie w piątki.",
+          "sympatia": 2
+        },
+        {
+          "gracz": "Zrób coś u nas, dla ludzi.",
+          "postac": "Garnek mam. Mięso by się znalazło. Jak będzie dziesięć osób, to robię! Ty zbieraj ludzi!",
+          "sympatia": 8
+        }
+      ]
+    },
+    {
+      "pytanie": "Jaki jest sekret dobrego bigosu?",
+      "odpowiedz": "Sekret? Trzy dni! Pierwszy dzień gotujesz, drugi dzień żałujesz, trzeci dzień, panie, trzeci dzień jest NIEBO.",
+      "reakcje": [
+        {
+          "gracz": "A co się dzieje trzeciego dnia?",
+          "postac": "Zapominasz, co tam włożyłeś. I o to chodzi!",
+          "sympatia": 6
+        },
+        {
+          "gracz": "Wolę pizzę.",
+          "postac": "…Wiesz co, idź stąd. Nie no, wróć. Ale za pięć minut, bo mnie zabolało.",
+          "sympatia": -3
+        }
+      ]
+    },
+    {
+      "pytanie": "Fikoł mówi, że mu zawsze dajesz jeść.",
+      "odpowiedz": "Bo on wygląda jak przeciąg! Wpadnie, wypadnie i kotleta nie ma. A potem mówi, że to magia.",
+      "reakcje": [
+        {
+          "gracz": "Dobry z ciebie człowiek.",
+          "postac": "Nie mów tak, bo się wzruszę i przesolę.",
+          "sympatia": 7
+        },
+        {
+          "gracz": "On cię wykorzystuje.",
+          "postac": "Wykorzystuje. A kto ma zjeść te kotlety, ja? Ja mam dietę! …Miałem. Rano.",
+          "sympatia": 2
+        }
+      ]
+    }
+  ],
+  "zdania_testowe": [
+    {
+      "emocja": "neutralny",
+      "tekst": "No weź, chodź tu! Stoisz jak ten wieszak, a zupa stygnie!"
+    },
+    {
+      "emocja": "zlosc",
+      "tekst": "Kto mi posolił bigos, kurwa?! Bigosu się nie soli, bigos sam wie!"
+    },
+    {
+      "emocja": "radosc",
+      "tekst": "O matulu, jakie grzyby! Widzisz ten kapelusz? Pod tym można zamieszkać!"
+    },
+    {
+      "emocja": "strach",
+      "tekst": "Teściowa jedzie! Chowaj smalec, chowaj wszystko!"
+    },
+    {
+      "emocja": "ironia",
+      "tekst": "Sałatka, mówisz. Bardzo ładnie. A co do tej sałatki, krowa?"
+    },
+    {
+      "emocja": "smutek",
+      "tekst": "Ostatnie wesele było w maju. Młodzi się rozeszli, a ja dalej mam ich tort w zamrażarce."
+    },
+    {
+      "emocja": "neutralny",
+      "tekst": "Jadłeś co dzisiaj? Tylko nie kłam, bo widzę po kolanach."
+    },
+    {
+      "emocja": "rozkaz",
+      "tekst": "Trzymaj michę! Obiema rękami, to nie jest list miłosny!"
+    },
+    {
+      "emocja": "neutralny",
+      "tekst": "Raz na poprawinach zasnąłem w bigosie. Ludzie mówią, że nabrał charakteru."
+    },
+    {
+      "emocja": "neutralny",
+      "tekst": "Idę, bo mi ziemniaki dochodzą. Ja ci mówię, jedz, chłopie, jedz!"
+    }
+  ]
+}

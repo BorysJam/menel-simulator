@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Menel Simulator 3D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<canvas id="c" tabindex="-1" aria-label="Widok gry"></canvas>
+
+<section id="menu" hidden>
+  <div id="tl">
+    <h1 id="lg"><span>Menel</span><i>Simulator</i></h1>
+    <nav id="tm">
+      <button class="go" id="cont" hidden><b>Kontynuuj</b><small></small></button>
+      <button id="new"><b>Nowa gra</b></button>
+      <button id="tset"><b>Ustawienia</b></button>
+      <button id="tcr"><b>Autorzy i źródła</b></button>
+    </nav>
+    <p id="t18">Tylko dla dorosłych: przekleństwa, alkohol i głupota w dużych dawkach.</p>
+  </div>
+  <div id="cs" hidden></div>
+</section>
+
+<div id="load"><div><svg id="lb" viewBox="0 0 120 330" aria-hidden="true"><defs><clipPath id="lc"><path d="M46 8h28v62c0 26 32 40 32 84v144c0 14-8 24-22 24H36c-14 0-22-10-22-24V154c0-44 32-58 32-84z"/></clipPath></defs><g clip-path="url(#lc)"><rect width="120" height="330" fill="#ffffff1f"/><g id="lf" style="transform:translateY(94%)"><path d="M-60 6q15-10 30 0t30 0 30 0 30 0 30 0 30 0 30 0V360H-60z" fill="#ffd21c"/><path d="M-60 4q15-10 30 0t30 0 30 0 30 0 30 0 30 0 30 0v22q-15 10-30 0t-30 0-30 0-30 0-30 0-30 0-30 0z" fill="#fff2dc"/></g></g><path d="M46 8h28v62c0 26 32 40 32 84v144c0 14-8 24-22 24H36c-14 0-22-10-22-24V154c0-44 32-58 32-84z" fill="none" stroke="#fff2dc" stroke-width="5"/></svg><p><span>Budzę Starą Łubiankę…</span><small id="ltip">Butelki oddasz w butelkomacie przed sklepem. Pół złotego za sztukę, godność gratis.</small></p><i><b></b></i></div></div>
+
+<section id="hud" hidden>
+  <div id="bu"></div><div id="rd"></div><div id="lo"></div>
+  <div id="xh"></div>
+  <div id="mk2" class="mk" hidden></div><div id="mk" class="mk" hidden></div>
+  <div id="vt"><div id="av"><div id="avi"></div><b id="lv"></b></div><div id="vb"><div id="hp"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"></svg><i><u></u><b></b></i></div><div id="ba"></div></div><div id="ch"></div></div>
+  <div id="qt"></div>
+  <div id="ri"><div id="mw"><canvas id="mm" width="300" height="300"></canvas><span id="nn">N</span></div><div id="ck"></div></div>
+  <button id="mb" aria-label="Menu"></button>
+  <div id="wl" hidden></div>
+  <div id="fb" hidden></div><div id="cb" hidden></div><div id="au" hidden></div>
+  <div id="kb"><div id="hb"></div><div id="mo"></div></div>
+  <div id="pg" hidden><span></span><i><b></b></i></div>
+  <div id="pr" hidden></div>
+  <div id="hi" hidden></div>
+  <div id="tc"><div id="jo"><i></i></div><div id="fbtn" hidden><button id="bs">Specjal</button><button id="bu2">Unik</button><button id="bk">Kop</button><button id="bm">Mocny</button><button id="bb">Blok</button><button id="bp">Cios</button></div><div id="bt"><button id="bz" aria-label="Uderz">Uderz</button><button id="bq">Akcje</button><button id="bj">Skok</button><button id="bv">Widok</button><button id="bf">Rzuć</button><button id="br">Bieg</button><button id="be" class="e">Użyj</button></div></div>
+</section>
+
+<div id="cin"></div>
+<section id="zg" hidden role="dialog" aria-modal="true"></section>
+<section id="dl" hidden role="dialog" aria-modal="true"></section>
+<section id="ov" hidden role="dialog" aria-modal="true"><header id="tb"></header><div id="pc"></div><footer id="ft"></footer></section>
+<div id="lid" aria-hidden="true"></div><div id="eye" aria-hidden="true"></div><div id="pol" role="status"></div><div id="dt" role="timer" hidden></div><div id="ts" role="status"></div><div id="bn" role="status"></div><div id="sv" hidden></div>
+<div id="fade"><p></p></div>
+
+<script src="lib/three.min.js" onerror="document.querySelector('#load span').textContent='Nie udało się pobrać silnika 3D';document.getElementById('ltip').textContent='Brakuje pliku lib/three.min.js albo strona wczytała się tylko częściowo. Odśwież ją. Jeśli to nie pomoże, otwórz grę w innej przeglądarce.'"></script>
+<script src="data.js"></script><script src="gfx.js"></script><script src="pijany.js"></script><script src="post.js"></script><script src="village.js"></script><script src="towar.js"></script><script src="detale.js"></script><script src="world.js"></script><script src="auta.js"></script><script src="okolica.js"></script><script src="cloth.js"></script><script src="people.js"></script><script src="story.js"></script>
+<script src="dialog.js"></script><script src="dzwieki.js"></script><script src="dzwiek.js"></script><script src="fun.js"></script><script src="fx.js"></script><script src="uzywki.js"></script><script src="walka.js"></script><script src="life.js"></script><script src="glosy.js"></script><script src="glos_wspolne.js"></script><script src="alive.js"></script><script src="jazda.js"></script><script src="police.js"></script><script src="nowi.js"></script>
+<script src="trojka.js"></script><script src="handel.js"></script><script src="wybory.js"></script>
+<script src="icons.js"></script><script src="itemart.js"></script><script src="ui.js"></script><script src="game.js"></script>
+</body>
+</html>

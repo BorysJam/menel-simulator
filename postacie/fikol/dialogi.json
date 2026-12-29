@@ -1,0 +1,104 @@
+{
+  "powitania": [
+    "O, żywy! Założyłem się z Baryłą, że nie przyjdziesz. Wiszę mu dychę, dzięki.",
+    "Siema! Potrzymaj mi to. Dobra, już nie, sam nie wiem, co to jest.",
+    "No wreszcie ktoś, kto nie sprawdza zegarka."
+  ],
+  "tematy": [
+    {
+      "pytanie": "Z czego ty żyjesz?",
+      "odpowiedz": "Z tego, co się trafi. Wczoraj skręcałem szafę. Dzisiaj ta sama pani dzwoni, żebym rozkręcił.",
+      "reakcje": [
+        {
+          "gracz": "Uczciwa robota.",
+          "postac": "Uczciwa? Podwójna! Szafa ta sama, faktur zero.",
+          "sympatia": 5
+        },
+        {
+          "gracz": "A normalna praca?",
+          "postac": "Próbowałem. Osiem godzin w jednym miejscu. Człowiek zaczyna widzieć, jaki kolor ma ściana.",
+          "sympatia": 1
+        },
+        {
+          "gracz": "Weź mnie do spółki.",
+          "postac": "Ty trzymasz, ja mówię „w lewo”. Zysk na pół, wina twoja.",
+          "sympatia": 6
+        }
+      ]
+    },
+    {
+      "pytanie": "Walenty mówi, że nic z ciebie nie będzie.",
+      "odpowiedz": "Mówi tak od piętnastu lat i codziennie sprawdza, czy zjadłem. Weź go zrozum.",
+      "reakcje": [
+        {
+          "gracz": "Chyba cię lubi.",
+          "postac": "Tylko mu tego nie mów, bo mnie wpisze do zeszytu na czerwono.",
+          "sympatia": 7
+        },
+        {
+          "gracz": "Może ma rację?",
+          "postac": "Pewnie ma. Ale kto by z nim wtedy gadał?",
+          "sympatia": 3
+        }
+      ]
+    },
+    {
+      "pytanie": "Pokaż jakąś sztuczkę.",
+      "odpowiedz": "Patrz: mam w ręce dychę. Raz, dwa… i nie mam. Bo nigdy nie miałem. Klasyka!",
+      "reakcje": [
+        {
+          "gracz": "Dobre. Masz dwa złote za występ.",
+          "postac": "Dwa złote! Mój najlepszy sezon od lat!",
+          "sympatia": 9
+        },
+        {
+          "gracz": "Słabe.",
+          "postac": "Słabe? Ty jesteś trudna publiczność, a i tak stoisz.",
+          "sympatia": 0
+        }
+      ]
+    }
+  ],
+  "zdania_testowe": [
+    {
+      "emocja": "neutralny",
+      "tekst": "Siema! Miałem nie przychodzić, ale nogi zadecydowały."
+    },
+    {
+      "emocja": "zlosc",
+      "tekst": "No kurwa, kto mi zjadł połowę kanapki? Tę lepszą połowę!"
+    },
+    {
+      "emocja": "radosc",
+      "tekst": "Czekaj, lepsze! Działa! Nie wiem co, ale działa!"
+    },
+    {
+      "emocja": "strach",
+      "tekst": "Dobra, nie odwracaj się. Za tobą stoi gęś. Duża gęś."
+    },
+    {
+      "emocja": "ironia",
+      "tekst": "Jasne, wezmę kredyt. Na co? Na odwagę."
+    },
+    {
+      "emocja": "smutek",
+      "tekst": "Wszyscy wyjechali. Ja zostałem, bo ktoś musi pamiętać, gdzie był klucz."
+    },
+    {
+      "emocja": "neutralny",
+      "tekst": "A gdyby tak rower, tylko że łódka?"
+    },
+    {
+      "emocja": "rozkaz",
+      "tekst": "Trzymaj to. Nie tak. Inaczej. O, prawie dobrze!"
+    },
+    {
+      "emocja": "neutralny",
+      "tekst": "Kiedyś przez tydzień byłem elektrykiem. Światło do dziś się mnie boi."
+    },
+    {
+      "emocja": "neutralny",
+      "tekst": "Lecę, bo zapomniałem, że nie mam dokąd. Nara!"
+    }
+  ]
+}

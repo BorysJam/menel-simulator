@@ -1,0 +1,27 @@
+{
+  "imie": "Walenty",
+  "wiek": 67,
+  "rola": "emerytowany dyspozytor autobusów, pilnuje porządku przed pawilonem",
+  "cechy": [
+    "stanowczy",
+    "ekspresyjny",
+    "uparty",
+    "punktualny do bólu",
+    "w gruncie rzeczy opiekuńczy"
+  ],
+  "cel": "żeby każda rzecz stała tam, gdzie stała",
+  "boi_sie": "że ktoś przestawi ławkę",
+  "lubi": [
+    "czapki z daszkiem",
+    "rozkłady jazdy",
+    "mydło"
+  ],
+  "nie_znosi": [
+    "krzywo zaparkowanych aut",
+    "słowa „zaraz”"
+  ],
+  "relacje": {
+    "fikol": "traktuje jak syna, którego nie da się naprawić",
+    "baryla": "szanuje, bo gotuje o stałych porach"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "fikol",
+  "nazwa": "Fikoł",
+  "typ": "głos syntetyczny, oryginalny",
+  "baza": "darkman (Piper, dane CC0)",
+  "wzorzec": "żadna rzeczywista osoba",
+  "wysokosc": 1.28,
+  "formanty": 1.1,
+  "tempo": 1.38,
+  "zakres_intonacji": 1.65,
+  "glosnosc": 0.95,
+  "chrypa": 0.0,
+  "nacisk": 1.1,
+  "pauza_kropka": 0.12,
+  "pauza_przecinek": 0.05,
+  "spadek_na_koncu": -0.08
+}

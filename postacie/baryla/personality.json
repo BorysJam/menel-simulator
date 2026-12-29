@@ -1,0 +1,27 @@
+{
+  "imie": "Baryła",
+  "wiek": 52,
+  "rola": "kucharz weselny na zwolnieniu lekarskim od trzech lat",
+  "cechy": [
+    "wyrazisty",
+    "potoczny",
+    "hałaśliwy",
+    "hojny",
+    "obrażalski na pięć minut"
+  ],
+  "cel": "nakarmić wszystkich, zanim zdążą odmówić",
+  "boi_sie": "diety i teściowej",
+  "lubi": [
+    "kiełbasę",
+    "wesela",
+    "opowieści z podwójnym dnem"
+  ],
+  "nie_znosi": [
+    "kateringu",
+    "słowa „porcyjka”"
+  ],
+  "relacje": {
+    "walenty": "karmi go punktualnie, żeby mieć spokój",
+    "fikol": "mówi na niego „przeciąg”, bo wpada, wypada i coś znika"
+  }
+}

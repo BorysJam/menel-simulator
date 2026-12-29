@@ -1,0 +1,109 @@
+{
+  "powitania": [
+    "Dzień dobry. Stoi pan na linii. Tu jest linia.",
+    "Pan do kogo? Po kolei. Najpierw dzień dobry.",
+    "Jest pan. Dobrze. O tej porze pan bywa, to się zgadza."
+  ],
+  "tematy": [
+    {
+      "pytanie": "Co pan tu właściwie robi cały dzień?",
+      "odpowiedz": "Pilnuję. Ławka stoi, kosz stoi, donica stoi. Jak stoi, to jest dobrze.",
+      "reakcje": [
+        {
+          "gracz": "A jak ktoś przestawi donicę?",
+          "postac": "Przestawiam z powrotem. Trzy razy dziennie. Ona już wie, gdzie ma stać.",
+          "sympatia": 4
+        },
+        {
+          "gracz": "To przecież bez sensu.",
+          "postac": "Bez sensu? Proszę spojrzeć na drugą stronę ulicy. Tam nikt nie pilnuje. I jak tam jest?",
+          "sympatia": -2
+        },
+        {
+          "gracz": "Mogę popilnować z panem?",
+          "postac": "Może pan. Lewa strona pana, prawa moja. I nie siadać.",
+          "sympatia": 7
+        }
+      ]
+    },
+    {
+      "pytanie": "Fikoł mówił, że pan zapisuje ludzi w zeszycie.",
+      "odpowiedz": "Zapisuję. Kto szedł, kiedy szedł, jaką miał minę. Trzydzieści lat zapisywałem autobusy, to ręka chodzi sama.",
+      "reakcje": [
+        {
+          "gracz": "I co pan ma przy mnie?",
+          "postac": "Przy panu mam: chodzi, wraca, znowu chodzi. Mina różna. Ostatnio lepsza.",
+          "sympatia": 5
+        },
+        {
+          "gracz": "To jest nielegalne.",
+          "postac": "Nielegalne jest parkowanie na trawniku. Zeszyt jest w kratkę.",
+          "sympatia": -1
+        },
+        {
+          "gracz": "Niech pan wykreśli wczoraj.",
+          "postac": "Wczoraj wykreślić. Dobrze. Wykreślone. Dziś proszę się pilnować.",
+          "sympatia": 6
+        }
+      ]
+    },
+    {
+      "pytanie": "Tęskni pan za autobusami?",
+      "odpowiedz": "Za autobusami nie. Za tym, że ludzie wiedzieli, o której przyjdą.",
+      "reakcje": [
+        {
+          "gracz": "Teraz nikt nie wie, o której przyjdzie.",
+          "postac": "No właśnie. I ja stoję, żeby chociaż jeden był na miejscu.",
+          "sympatia": 7
+        },
+        {
+          "gracz": "Ja przychodzę, kiedy chcę.",
+          "postac": "Widzę. I dlatego pan tak wygląda.",
+          "sympatia": -1
+        }
+      ]
+    }
+  ],
+  "zdania_testowe": [
+    {
+      "emocja": "neutralny",
+      "tekst": "Dzień dobry. Stoję tu od ósmej. Od ósmej jest porządek."
+    },
+    {
+      "emocja": "zlosc",
+      "tekst": "Kto to postawił? Kto to tu postawił? Na środku!"
+    },
+    {
+      "emocja": "radosc",
+      "tekst": "Równo. Wreszcie równo! Tak ma być."
+    },
+    {
+      "emocja": "strach",
+      "tekst": "Coś tam chodzi. Za płotem coś chodzi. Nie ruszać się."
+    },
+    {
+      "emocja": "ironia",
+      "tekst": "Zaraz. Oczywiście, zaraz. Zaraz to jest taka duża bakteria."
+    },
+    {
+      "emocja": "smutek",
+      "tekst": "Kiedyś jeździł autobus. O siódmej dziesięć. Teraz nie jeździ nic."
+    },
+    {
+      "emocja": "neutralny",
+      "tekst": "A pan dokąd? Pytam, bo wpisuję."
+    },
+    {
+      "emocja": "rozkaz",
+      "tekst": "Stać. Jeden krok w tył. I ręce z kieszeni!"
+    },
+    {
+      "emocja": "neutralny",
+      "tekst": "Trzydzieści lat wysyłałem autobusy. Żaden nie pojechał przede mną."
+    },
+    {
+      "emocja": "neutralny",
+      "tekst": "Koniec na dzisiaj. Ławkę zostawić, jak stała. Mówię raz."
+    }
+  ]
+}
