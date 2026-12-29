@@ -13,6 +13,38 @@ function makeTex(n,fn,nk=2){ // fn(u,v)->[r,g,b,h] 0..1, kafelkowalne
   y.putImageData(nm,0,0);const T=(cv,s)=>{const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(s)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
   return{map:T(c,1),normalMap:T(d)}}
 const g3=(r,g,b,k)=>[r*k,g*k,b*k];
+// mgła z poświatą słońca: patrząc pod światło powietrze jaśnieje i się ociepla
+{const C=THREE.ShaderChunk;C.fog_pars_vertex=`#ifdef USE_FOG
+varying float vFogDepth;varying vec3 vFV;
+#endif`;C.fog_vertex=`#ifdef USE_FOG
+vFogDepth=-mvPosition.z;vFV=mvPosition.xyz;
+#endif`;C.fog_pars_fragment=C.fog_pars_fragment.replace('varying float vFogDepth;','varying float vFogDepth;varying vec3 vFV;');C.fog_fragment=`#ifdef USE_FOG
+{float ff=1.-exp(-fogDensity*fogDensity*vFogDepth*vFogDepth);vec3 fc=fogColor;
+#if defined( STANDARD ) && NUM_DIR_LIGHTS > 0
+float fs=max(dot(normalize(vFV),directionalLights[0].direction),0.);fc=min(mix(fc,fc*.72+directionalLights[0].color*.13,pow(fs,6.)*.8),vec3(1.6));ff=clamp(ff+smoothstep(20.,240.,vFogDepth)*pow(fs,5.)*.09*min(1.,directionalLights[0].color.r*.3),0.,1.);
+#endif
+gl_FragColor.rgb=mix(gl_FragColor.rgb,fc,ff);}
+#endif`}
+const SWIATLO={lisc:k=>`#include <lights_fragment_end>
+#if NUM_DIR_LIGHTS > 0
+{vec3 vv=normalize(vViewPosition);float tr=pow(max(dot(-vv,directionalLights[0].direction),0.),3.)*.9+.1;reflectedLight.directDiffuse+=diffuseColor.rgb*directionalLights[0].color*vec3(1.05,1.15,.5)*tr*${k.toFixed(2)};reflectedLight.directDiffuse+=diffuseColor.rgb*directionalLights[0].color*vec3(.95,1.1,.4)*max(-dot(normal,directionalLights[0].direction),0.)*${(k*.42).toFixed(3)};}
+#endif
+#if NUM_HEMI_LIGHTS > 0
+reflectedLight.indirectDiffuse+=diffuseColor.rgb*hemisphereLights[0].skyColor*vec3(.95,1.,.8)*${(k*.9).toFixed(3)};
+#endif`,
+ rant:k=>`#include <lights_fragment_end>
+{vec3 vv=normalize(vViewPosition);float fr=pow(1.-max(dot(normal,vv),0.),3.5);
+#if NUM_HEMI_LIGHTS > 0
+reflectedLight.indirectDiffuse+=(diffuseColor.rgb*.6+.05)*hemisphereLights[0].skyColor*fr*${k.toFixed(2)};
+#endif
+#if NUM_DIR_LIGHTS > 0
+reflectedLight.directDiffuse+=(diffuseColor.rgb*.7+.04)*directionalLights[0].color*fr*max(dot(-vv,directionalLights[0].direction)*.6+.4,0.)*max(dot(normal,directionalLights[0].direction)+.35,0.)*${(k*.22).toFixed(3)};
+#endif
+}`,
+ skora:`#include <lights_fragment_end>
+#if NUM_DIR_LIGHTS > 0
+{float nl=dot(normal,directionalLights[0].direction);reflectedLight.directDiffuse+=diffuseColor.rgb*vec3(.95,.3,.16)*directionalLights[0].color*smoothstep(-.45,.1,nl)*smoothstep(.6,.05,nl)*.07;}
+#endif`};
 function patch(m,o={}){const sn=o.snow??1,sway=o.sway||0;m.onBeforeCompile=s=>{Object.assign(s.uniforms,G3.u,o.uni||{});
   s.vertexShader='varying vec3 vWN;varying vec3 vWP;uniform float uT;uniform float uWind;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n'+(sway?`vec3 ip=vec3(0.);
 #ifdef USE_INSTANCING
@@ -41,8 +73,9 @@ diffuseColor.rgb*=1.-uWet*.38*up;roughnessFactor=mix(roughnessFactor,mix(roughne
 float sn=clamp(up*${sn.toFixed(2)}*uSnow*1.6-(1.-mv)*.55*(1.-uSnow*.5),0.,1.);${o.tracks?'sn*=.35+.5*nz(vWP.xz*1.7);':''}
 diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.9,.95),sn);roughnessFactor=mix(roughnessFactor,.75,sn);`)
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-${o.puddle?'normal=normalize(mix(normal,normalize(vNormal),uWet*pud*up));':''}`)};
-  m.customProgramCacheKey=()=>JSON.stringify([sn,sway,o.swayFrom,o.puddle,o.tracks,(o.frag||'').length]);return m}
+${o.puddle?'normal=normalize(mix(normal,normalize(vNormal),uWet*pud*up));':''}`);
+  if(o.lisc||o.rant)s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_end>',o.lisc?SWIATLO.lisc(o.lisc):SWIATLO.rant(o.rant))};
+  m.customProgramCacheKey=()=>JSON.stringify([o.lisc,o.rant,sn,sway,o.swayFrom,o.puddle,o.tracks,(o.frag||'').length]);return m}
 function std(tex,scale,o={},p){const q={roughness:.9,metalness:0,vertexColors:true,...o};if(tex){for(const k in tex){const t=tex[k].clone();t.repeat.set(1/scale,1/scale);t.needsUpdate=true;q[k]=t}q.normalScale=new THREE.Vector2(o.nk||1,o.nk||1);delete q.nk}return patch(new THREE.MeshStandardMaterial(q),p)}
 
 function buildMats(q){

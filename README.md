@@ -61,6 +61,13 @@ git push -u origin main
 | `jazda.js` | kradzież i prowadzenie aut, paliwo, pościg, pirat drogowy i klepsydra |
 | `handel.js` | paser, sklepy U Jadzi, Smaczek i punkt apteczny, wymiana rzecz za rzecz |
 | `wybory.js` | rozgałęzione sceny, odłożone skutki i pamięć mieszkańców |
+| `prace.js` | dziesięć zawodów, awanse, dożynki, własna firma i skarb |
+| `rzeka.js` | rzeka Smródka: woda, brzegi, śmieci, papierzaki |
+| `alko.js` | alkohole i przelicznik procentów za złotówkę |
+| `docinki.js` | charaktery przechodniów, docinki, pyskówki i pogoń z miotłą |
+| `klasyki.js` | znane hasła wplecione w sytuacje, kolekcja klasyków, stos kartonów |
+| `style.js` | style walki, postawy, charaktery ludzi i zachowanie świadków |
+| `dom18.js` | dom z płaskim dachem przy Polnej: bryła, granitowy płot, ogród |
 | `uzywki.js`, `fx.js` | picie i palenie, dym, kurz i iskry |
 | `dzwiek.js`, `dzwieki.js` | odtwarzanie dźwięków i same próbki |
 | `trojka.js`, `postacie/` | Walenty, Fikoł i Baryła: dialogi, profile JSON, nagrania i porównanie głosów |

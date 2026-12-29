@@ -1,7 +1,7 @@
 'use strict';
 // ---------- picie i palenie: gesty z obu kamer, dym, żar, piana i dźwięki zgrane z ruchem ----------
 function uzywkiInit(G,H){
- const{P,RM,scene}=H,U={},S=()=>G.S,T=()=>H.T(),PUSZ={piwo:'gminne',kapral:'kapral'};let fp=null,pr=null;const V=new THREE.Vector3();
+ const{P,RM,scene}=H,U={},S=()=>G.S,T=()=>H.T(),PUSZ={piwo:'gminne',kapral:'kapral',...Object.fromEntries(Object.keys(ALKO.T).map(k=>[k,k])),wisnia:'soltys',wodka:'kierow'};let fp=null,pr=null;const V=new THREE.Vector3();
  // walec środkiem w zerze, z wysokością w userData
  const srodek=m=>{m.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(m),g=new THREE.Group(),c=b.getCenter(new THREE.Vector3());m.position.sub(c);g.add(m);g.h=b.max.y-b.min.y;g.traverse(q=>{q.frustumCulled=false;q.castShadow=false});return g};
  const flaszka=()=>{const m=H.mesh('butelka'),g=new THREE.Group();m.rotation.set(0,0,Math.PI/2);g.add(m);return srodek(g)};

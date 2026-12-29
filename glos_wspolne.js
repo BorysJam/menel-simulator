@@ -10,7 +10,9 @@ const GL={clean:t=>String(t).replace(/\([^)]*\)/g,' ').replace(/[„”"«»]/g,
 /* odtwarzanie: paczka postaci wczytuje się raz, zdania idą jedno po drugim */
 function glosnik(H,opt){const K={};if(typeof GLOSY!=='undefined')for(const p in GLOSY){const v=p.match(/_([a-f])\d*$/)[1];let o=0;for(const q of GLOSY[p].split(' ')){const[k,l]=q.split(','),n=parseInt(l,16);(K[k]||(K[k]={}))[v]=[p,o,n];o+=n}}
  const pack={},buf=new Map(),lok=location.protocol==='file:';let cur=null,tag=0,el=null;
- const load=p=>pack[p]||(pack[p]=fetch('glosy/'+p+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{setTimeout(()=>delete pack[p],15000);return null}));
+ // plik może mieć na początku znacznik ID3 (np. metadane pochodzenia C2PA); kwestie liczone są od pierwszej ramki dźwięku
+ const bezTagu=a=>{const b=new Uint8Array(a);let o=0;while(b[o]===73&&b[o+1]===68&&b[o+2]===51)o+=10+(b[o+6]<<21|b[o+7]<<14|b[o+8]<<7|b[o+9])+(b[o+5]&16?10:0);return o?a.slice(o):a};
+ const load=p=>pack[p]||(pack[p]=fetch('glosy/'+p+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(bezTagu).catch(()=>{setTimeout(()=>delete pack[p],15000);return null}));
  const clip=async(c,AC)=>{const id=c[0]+c[1];if(buf.has(id))return buf.get(id);const a=await load(c[0]);if(!a)return null;const b=await new Promise(r=>{try{const p=AC.decodeAudioData(a.slice(c[1],c[1]+c[2]),r,()=>r(null));p&&p.catch&&p.catch(()=>r(null))}catch(e){r(null)}});if(buf.size>140)buf.delete(buf.keys().next().value);buf.set(id,b);return b};
  const find=(s,v)=>{const e=K[GL.key(s)];return e&&(e[v]||(v==='a'?e.b:v==='b'?e.a:null))};
  const stop=()=>{tag++;if(cur){try{cur.g.gain.setTargetAtTime(0,cur.g.context.currentTime,.03);cur.s.forEach(q=>q.stop(q.context.currentTime+.12))}catch(e){}cur=null}if(el){el.pause();el=null}};
