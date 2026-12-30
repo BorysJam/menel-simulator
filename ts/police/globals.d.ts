@@ -8,6 +8,7 @@ declare const fun: any;
 declare const alive: any;
 declare const G3: any;
 declare const JAZDA: any;
+declare const WSP: any;
 declare function human(look: object): any;
 declare function animate(g: any, dt: number, speed: number, time: number): void;
 declare function car(color: number, kind?: string): any;

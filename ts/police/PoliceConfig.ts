@@ -1,11 +1,11 @@
 /* Wszystkie liczby, którymi stroi się policję, mandaty i izbę. Czasy w sekundach prawdziwej gry, kwoty w złotych. */
-type Reason = 'bojka' | 'sika' | 'pije' | 'pijany' | 'dziwny' | 'awantura' | 'glupi' | 'rutyna' | 'obelga' | 'halas' | 'ignor' | 'ucieczka' | 'napasc' | 'towar' | 'rekord' | 'prosba' | 'kradziez' | 'pobicie' | 'rozboj' | 'auto' | 'jazda' | 'potracenie';
+type Reason = 'bojka' | 'sika' | 'pije' | 'pijany' | 'dziwny' | 'awantura' | 'glupi' | 'rutyna' | 'obelga' | 'halas' | 'ignor' | 'ucieczka' | 'napasc' | 'towar' | 'rekord' | 'prosba' | 'kradziez' | 'pobicie' | 'rozboj' | 'auto' | 'jazda' | 'potracenie' | 'zniszczenie';
 /** Sprawy, przy których nie ma pouczenia: od razu na dołek. */
 const CIEZKIE: Reason[] = ['rozboj', 'auto', 'potracenie'];
 
 const POLICE_CFG = {
   /** Skarga sąsiadów: gdy zbierze się 100 punktów, ktoś dzwoni po radiowóz. */
-  complaint: { fight: 100, kradziez: 62, sika: 45, glupi: 34, halas: 40, awantura: 55, pobicie: 100, rozboj: 140, auto: 100, jazda: 60, potracenie: 130, drunkPerSec: 2.4, drunkFrom: 1.8, decayPerSec: 1.6, witnessRange: 20 },
+  complaint: { fight: 100, kradziez: 62, sika: 45, glupi: 34, halas: 40, awantura: 55, pobicie: 100, rozboj: 140, auto: 100, jazda: 60, potracenie: 130, zniszczenie: 90, drunkPerSec: 2.4, drunkFrom: 1.8, decayPerSec: 1.6, witnessRange: 20 },
   /** Ile trwa telefon i ile jedzie radiowóz, zanim wyłoni się na drodze. */
   callTime: 4.5, dispatch: [7, 14] as [number, number],
   /** Rutynowy patrol: co ile minut świata gry. */
@@ -16,7 +16,7 @@ const POLICE_CFG = {
   /** Punkty eskalacji: 1 = ostrzeżenie, 2 = mandat, 3 = zatrzymanie. */
   arrestLevel: 3,
   detoxPromile: 2.4,
-  fines: { bojka: 300, sika: 100, pije: 100, pijany: 100, dziwny: 100, awantura: 200, glupi: 50, rutyna: 50, obelga: 500, halas: 500, ignor: 200, ucieczka: 300, napasc: 500, towar: 300, rekord: 100, prosba: 0, kradziez: 400, pobicie: 500, rozboj: 900, auto: 1000, jazda: 600, potracenie: 800 } as Record<Reason, number>,
+  fines: { bojka: 300, sika: 100, pije: 100, pijany: 100, dziwny: 100, awantura: 200, glupi: 50, rutyna: 50, obelga: 500, halas: 500, ignor: 200, ucieczka: 300, napasc: 500, towar: 300, rekord: 100, prosba: 0, kradziez: 400, pobicie: 500, rozboj: 900, auto: 1000, jazda: 600, potracenie: 800, zniszczenie: 700 } as Record<Reason, number>,
   /** Odmowa przyjęcia mandatu: sprawa idzie do sądu i kosztuje więcej, ale płaci się później. */
   courtFactor: 1.3,
   fightTime: 15,
@@ -40,7 +40,8 @@ const REASON_TEXT: Record<Reason, string> = {
   napasc: 'Naruszenie nietykalności funkcjonariusza.', towar: 'Posiadanie substancji, której kolega „nie zna”.',
   rekord: 'Wynik na alkomacie niezgodny ze zdrowym rozsądkiem.', prosba: 'Na własną prośbę.', kradziez: 'Przywłaszczenie mienia z cudzego podwórka.',
   pobicie: 'Pobicie mieszkańca, który „tylko stał”.', rozboj: 'Rozbój: pobicie i zabranie portfela.', auto: 'Krótkotrwałe użycie cudzego pojazdu. Wcale nie tak krótkotrwałe.',
-  jazda: 'Kierowanie pojazdem bez uprawnień i bez wyobraźni.', potracenie: 'Potrącenie pieszego i oddalenie się z miejsca zdarzenia.'
+  jazda: 'Kierowanie pojazdem bez uprawnień i bez wyobraźni.', potracenie: 'Potrącenie pieszego i oddalenie się z miejsca zdarzenia.',
+  zniszczenie: 'Zniszczenie mienia pojazdem. Słup, płot albo jedno i drugie.'
 };
 const polRnd = (a: number, b: number): number => a + Math.random() * (b - a);
 const polRnd2 = (r: [number, number]): number => polRnd(r[0], r[1]);

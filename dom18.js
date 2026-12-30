@@ -93,7 +93,7 @@ function plot18(C){const{B,D,put,st}=C,pret=D18.pret,cz='#17181a',gr=[1,1,1];
  {const a=[41.4,34.4],b=D18.P(-3,14.2);for(const o of[-.75,.75]){const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);pl([[a[0]-dz/l*o,a[1]+dx/l*o],[b[0]-dz/l*o,b[1]+dx/l*o]],.6)}pl([D18.P(-5.4,10.7),D18.P(-5.2,14)],1)}
  // stos drewna i szopa z desek w głębi
  {const q=D18.P(10.2,14.6);B.box('logs',q[0],.03,q[1],4.6,1.15,1,D18.A,[1,1,1]);addRect(q[0],q[1],4.6,1,D18.A);for(let i=0;i<(C.Q?34:14);i++){const g=new THREE.CylinderGeometry(.1+hash(i,1)*.07,.11+hash(i,2)*.07,.75,7);const w=D18.P(7.2+hash(i,3)*2.6,12.9+hash(i,4)*1.1);put('bark',g,M4(w[0],.12+hash(i,5)*.4,w[1],1.57,hash(i,6)*6,0),i%3?'#c9a27a':'#8a6a4e')}}
- for(const q of D18.drzewa)if(q[4]){put('concrete',new THREE.CylinderGeometry(.17,.24,q[4]+.8,9),M4(q[1],(q[4]+.6)/2,q[2]),'#5e4d40');addSeg(q[1]-.15,q[2],q[1]+.15,q[2],'plot')}
+ for(const q of D18.drzewa)if(q[4]){put('concrete',new THREE.CylinderGeometry(.17,.24,q[4]+.8,9),M4(q[1],(q[4]+.6)/2,q[2]),'#5e4d40');addSeg(q[1]-.15,q[2],q[1]+.15,q[2],'pien')}
  // kwiaty w trawie pod frontem
  const kw=new THREE.IcosahedronGeometry(.05,0);for(let i=0;i<(C.Q?90:30);i++){const q=D18.P(hash(i,11)*11-1.5,-.5-hash(i,12)**1.6*6),t=i%9;put('cloth',kw,M4(q[0],.13+hash(i,13)*.12,q[1]),t<6?'#ffd21c':t<8?'#f4f2ea':'#e2574a')}
  // tablica informacyjna (treść zmyślona) i szafki przy narożniku

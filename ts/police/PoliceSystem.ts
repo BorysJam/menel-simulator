@@ -1,5 +1,5 @@
 /* Serce systemu: skargi sąsiadów, telefon, przyjazd radiowozu, interwencja z trzema poziomami, mandaty, pościg i przekazanie do izby. */
-type PoliceState = 'off' | 'call' | 'dispatch' | 'arrive' | 'patrol' | 'approach' | 'contact' | 'watch' | 'chase' | 'fight' | 'arrest' | 'leave' | 'depart' | 'poscig';
+type PoliceState = 'off' | 'call' | 'dispatch' | 'arrive' | 'patrol' | 'approach' | 'contact' | 'watch' | 'chase' | 'fight' | 'arrest' | 'leave' | 'depart' | 'poscig' | 'pobici';
 interface PoliceRecord { n: number; fines: number; arrests: number; paid: number; fled: number; cd: number }
 
 class PoliceSystem {
@@ -31,7 +31,7 @@ class PoliceSystem {
   pick(i: number): void { if (this.car) this.car.visible = false; this.car = this.cars[i]; this.lamps = this.car.lamps; this.doors = this.car.doors; }
   begin(): void {
     if (!this.car) this.build();
-    this.reset(); this.heat = 0; this.imm = 0; this.sus = 0; this.watched = {};
+    WSP.reset(1); this.reset(); this.heat = 0; this.imm = 0; this.sus = 0; this.watched = {};
     this.S.polT = null;
     if (this.S.det) this.detox.resume(); else this.detox.leave();
   }
@@ -44,7 +44,7 @@ class PoliceSystem {
   // ---------- skargi i telefon ----------
   /** Zgłoszenie z innych części gry: bójka, śpiew, gest, rzut. */
   report(kind: Reason, amount?: number): void {
-    if (this.S.det) return;
+    if (this.S.det || this.state === 'pobici' || WSP.on() || WSP.spokoj()) return;
     const c = POLICE_CFG.complaint as unknown as Record<string, number>, w = amount ?? c[kind === 'bojka' ? 'fight' : kind] ?? 20;
     if (this.present) { this.onOffence(kind); return; }
     if ((this.state === 'dispatch' || this.state === 'arrive') && this.reason === 'rutyna' && this.witness()) { this.reason = kind; return; }
@@ -52,6 +52,12 @@ class PoliceSystem {
     if (!this.witness()) return;
     this.heat += w; this.reason = kind;
     if (this.heat >= 100) this.startCall();
+  }
+  /** Ktoś zadzwonił sam z siebie: nie trzeba już świadka obok gracza. */
+  zglos(kind: Reason): void {
+    if (this.S.det) return;
+    if (this.present) { this.onOffence(kind); return; }
+    this.dispatch(kind, 7);
   }
   private witness(): Npc | null {
     const r = POLICE_CFG.complaint.witnessRange, P = this.e.P;
@@ -68,10 +74,10 @@ class PoliceSystem {
   }
   get present(): boolean { return ['patrol', 'approach', 'contact', 'watch', 'chase', 'fight'].includes(this.state); }
   /** Stare wejście: patrol albo zlecenie z fabuły. */
-  dispatch(reason: Reason = 'rutyna', delay = 0): void { if (this.state === 'off' && !this.S.det) { this.reason = reason; this.state = 'dispatch'; this.t = delay; } }
+  dispatch(reason: Reason = 'rutyna', delay = 0): void { if (WSP.spokoj() || WSP.on()) return; if (this.state === 'off' && !this.S.det) { this.reason = reason; this.state = 'dispatch'; this.t = delay; } }
 
   // ---------- radiowóz ----------
-  private makeRoute(): void {
+  makeRoute(): void {
     this.pick(['bojka', 'napasc', 'awantura', 'pobicie', 'rozboj'].includes(this.reason) ? 1 : 0);
     const P = this.e.P, K = W.roads.find((r: any) => r.n === 'Kościuszkowców');
     const near = (p: number[][]) => { let b = 1e9, i = 0; p.forEach((q, j) => { const d = Math.hypot(q[0] - P.x, q[1] - P.z); if (d < b) { b = d; i = j; } }); return { d: b, i }; };
@@ -91,7 +97,7 @@ class PoliceSystem {
     stop = Math.max(8, Math.min(L - 3, stop - 3));
     this.route = { p, c, L, s: Math.max(0, stop - POLICE_CFG.carStart), v: POLICE_CFG.carSpeed, stop, stuck: 0 };
   }
-  private static at(p: number[][], c: number[], s: number): [number, number, number] {
+  static at(p: number[][], c: number[], s: number): [number, number, number] {
     let i = 1; while (i < c.length - 1 && c[i] < s) i++;
     const t = Math.max(0, Math.min(1, (s - c[i - 1]) / (c[i] - c[i - 1] || 1))), A = p[i - 1], B = p[i];
     return [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, Math.atan2(B[1] - A[1], B[0] - A[0])];
@@ -151,9 +157,22 @@ class PoliceSystem {
   /** Wywoływane przez system walki, gdy kończy się bójka z policją. */
   afterFight(w: string): void {
     this.cops.forEach(c => { c.n.foe = 0; c.n.g.guard = 0; c.n.g.block = 0; c.n.g.down = 0; c.n.lie = 0; });
+    if (WSP.on()) { if (WSP.po(w)) return; this.reason = 'napasc'; this.poddany(); return; }
+    if (w === 'win') { // patrol leży i nikogo już nie zatrzyma; przez radio jedzie wsparcie
+      this.state = 'pobici'; this.level = 0; this.cops.forEach(c => { c.n.g.down = 1; c.n.path = null; }); fun.say(this.cops[0].n, 'Centrala… potrzebujemy… kogoś większego…');
+      this.e.G.xp(80); this.e.G.rep(3); this.e.G.toast('Patrol leży. Nikt cię nie aresztuje… na razie', 'fist'); WSP.start(); return;
+    }
     if (w === 'flee') { this.startChase(); return; }
     this.reason = 'napasc'; this.take('napasc');
   }
+
+  /** Gracz poddał się wsparciu albo z nim przegrał: patrol wstaje i dokańcza robotę. */
+  poddany(): void {
+    const P = this.e.P; this.cops.forEach((c, i) => { c.n.g.down = 0; c.n.foe = 0; c.n.path = null; c.show(true); if (Math.hypot(c.pos.x - P.x, c.pos.z - P.z) > 9) { const q = collide(P.x + (i ? 2.2 : -2), P.z + 1.6, 0.3); c.pos.set(q[0], 0, q[1]); } });
+    WSP.przerwij(); this.take('napasc');
+  }
+  /** Po wszystkim pobity patrol podnosi się i wraca do auta. */
+  wstaja(): void { this.cops.forEach(c => { c.n.g.down = 0; }); this.state = 'leave'; this.t = 24; }
 
   // ---------- główna pętla ----------
   update(dt: number): void {
@@ -240,9 +259,10 @@ class PoliceSystem {
   private fightTick(dt: number): void {
     const F = this.e.life.F(); this.t += dt * 2;
     if (!F) { if (this.state === 'fight') this.take('napasc'); return; }
-    if (this.t > POLICE_CFG.fightTime && !this.e.modal()) { // paralizator kończy zabawę
-      for (let i = 0; i < 9; i++) this.e.beep(90 + (i % 2) * 60, 0.05, 0.16, 'square', i * 0.055);
-      this.e.life.shk = 1.4; this.e.G.toast('Paralizator. Nogi przestają brać udział', 'storm'); this.e.life.stopFight(); this.afterFight('lose');
+    if (this.t > POLICE_CFG.fightTime && !this.e.modal()) { // paralizator: boli i zabiera oddech, ale nie kończy bójki; unik go mija
+      this.t = -POLICE_CFG.fightTime * 0.6; for (let i = 0; i < 9; i++) this.e.beep(90 + (i % 2) * 60, 0.05, 0.16, 'square', i * 0.055);
+      if (F.dg) this.e.G.toast('Paralizator przeleciał obok. Ładny unik', 'storm');
+      else { this.e.life.shk = 1.4; F.hp = Math.max(1, F.hp - 14); F.st = Math.max(0, F.st - 45); F.cd = Math.max(F.cd, 0.9); this.e.G.toast('Paralizator! Zatrzęsło tobą, ale stoisz', 'storm'); }
     }
   }
   private leaveTick(dt: number): void {
@@ -303,7 +323,7 @@ class PoliceSystem {
         this.say(PoliceDialogue.pick('tooDrunk', v), o); return;
       }
       if (p < 0.2 && ['rutyna', 'pijany', 'pije', 'dziwny'].includes(why)) { G.rep(2); s.st.nas += 8; this.goodbye(PoliceDialogue.pick('outcomeSober')); return; }
-      if (['bojka', 'sika', 'kradziez', 'pobicie', 'jazda'].includes(why) || this.level >= 1) { this.say(PoliceDialogue.pick('outcomeFine', v), [{ t: 'Trudno. Niech pan pisze.', f: () => this.fine(why === 'rutyna' ? 'pijany' : why) }, this.insultOpt(this.level > 0), this.runOpt()]); return; }
+      if (['bojka', 'sika', 'kradziez', 'pobicie', 'jazda', 'zniszczenie'].includes(why) || this.level >= 1) { this.say(PoliceDialogue.pick('outcomeFine', v), [{ t: 'Trudno. Niech pan pisze.', f: () => this.fine(why === 'rutyna' ? 'pijany' : why) }, this.insultOpt(this.level > 0), this.runOpt()]); return; }
       this.level = 1; this.goodbye(PoliceDialogue.pick('outcomeWarn', v));
     });
   }
@@ -372,13 +392,14 @@ class PoliceSystem {
     if (this.arrest.active) return;
     const { G } = this.e; G.close(); if (this.e.life.F()) this.e.life.stopFight();
     this.level = 3; this.state = 'arrest'; this.cops.forEach(c => { c.n.foe = 0; c.n.g.guard = 0; c.n.g.down = 0; }); this.e.life.open = 0; this.rec.arrests++;
-    if (['napasc', 'ucieczka', 'towar', 'bojka', 'pobicie', 'rozboj', 'auto', 'jazda', 'potracenie'].includes(reason)) this.S.debt = (this.S.debt || 0) + POLICE_CFG.fines[reason];
+    if (['napasc', 'ucieczka', 'towar', 'bojka', 'pobicie', 'rozboj', 'auto', 'jazda', 'potracenie', 'zniszczenie'].includes(reason)) this.S.debt = (this.S.debt || 0) + POLICE_CFG.fines[reason];
     this.arrest.start(reason);
   }
   camera(dt: number, cam: any): boolean { if (this.arrest.active) { this.arrest.camera(dt, cam); return true; } return this.detox.camera(dt, cam); }
   status(): string {
     const s = this.S, l = ['', 'ostrzeżenie', 'mandat', 'zatrzymanie'][this.level];
-    return this.state === 'poscig' ? 'Pościg! Zgub radiowóz' : this.state === 'chase' ? 'Pościg! Zniknij policji z oczu' : this.state === 'fight' ? 'Bijesz się z policją' : this.state === 'call' ? 'Ktoś dzwoni na policję' : this.state === 'dispatch' && this.reason !== 'rutyna' ? 'Radiowóz w drodze' : this.state === 'arrive' ? 'Nadjeżdża radiowóz' : this.state === 'approach' ? 'Policja idzie do ciebie' : this.state === 'watch' ? 'Policja cię obserwuje' + (l ? ': ' + l : '') : this.state === 'patrol' ? 'Policja w okolicy' : s.debt > 0 ? 'Mandaty: ' + this.e.zl(s.debt) : '';
+    if (WSP.on()) return WSP.status();
+    return this.state === 'pobici' ? 'Patrol leży' : this.state === 'poscig' ? 'Pościg! Zgub radiowóz' : this.state === 'chase' ? 'Pościg! Zniknij policji z oczu' : this.state === 'fight' ? 'Bijesz się z policją' : this.state === 'call' ? 'Ktoś dzwoni na policję' : this.state === 'dispatch' && this.reason !== 'rutyna' ? 'Radiowóz w drodze' : this.state === 'arrive' ? 'Nadjeżdża radiowóz' : this.state === 'approach' ? 'Policja idzie do ciebie' : this.state === 'watch' ? 'Policja cię obserwuje' + (l ? ': ' + l : '') : this.state === 'patrol' ? 'Policja w okolicy' : s.debt > 0 ? 'Mandaty: ' + this.e.zl(s.debt) : '';
   }
 }
 

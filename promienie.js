@@ -47,7 +47,7 @@ void main(){gl_FragColor=vec4(0.);float dd=textureLod(d,v,0.).x,s=1.-textureLod(
 vec3 n=NN(p),V=normalize(p),wn=mat3(cw)*n;if(dot(n,V)>0.)return;
 if(wn.y>.93){vec3 w=(cw*vec4(p,1.)).xyz;vec2 r=vec2(sin(w.x*6.1+T*1.7+sin(w.z*4.3)),sin(w.z*7.3-T*1.4+sin(w.x*5.1)))+.7*vec2(sin(w.z*23.+T*5.+w.x*17.),sin(w.x*27.-T*4.6-w.z*13.));n=normalize(n+transpose(mat3(cw))*vec3(r.x,0.,r.y)*rip);}
 float j=ig(fr),j2=fract(j*7.31+.41),ro=1.-s;n=normalize(n+(vec3(j,j2,fract(j*3.7+j2))-.5)*ro*.16);
-float nv=max(dot(n,-V),0.),F=.05+.17*s*s+.78*pow(1.-nv,3.6),W=F*s*mix(.6,1.,s);W=min(W*kb,.92);if(W<.012)return;
+float nv=max(dot(n,-V),0.),F=.05+.17*s*s+.78*pow(max(0.,1.-nv),3.6),W=F*s*mix(.6,1.,s);W=min(W*kb,.92);if(W<.012)return;
 vec3 r=reflect(V,n),o=p+n*(.015-p.z*.003);float L=70.;if(r.z>0.)L=min(L,(-o.z-.13)/r.z);if(L<.05)return;vec3 e=o+r*L;vec2 u0=U(o),u1=U(e),du=u1-u0;
 float cl=1.;if(du.x>0.)cl=min(cl,(1.-u0.x)/du.x);else if(du.x<0.)cl=min(cl,-u0.x/du.x);if(du.y>0.)cl=min(cl,(1.-u0.y)/du.y);else if(du.y<0.)cl=min(cl,-u0.y/du.y);cl=clamp(cl,0.,1.);
 float k0=-1./o.z,k1=-1./e.z,pt=0.,pz=-o.z,ht=-1.;

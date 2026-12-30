@@ -73,6 +73,12 @@ git push -u origin main
 | `ulica.js` | sklep Smaczek z wnętrzem, punkt apteczny i dwa domy z ul. Kościuszkowców |
 | `teren.js`, `plac.js` | obniżony plac przed sklepem ze schodami, fasada, reklamy, automat paczkowy i skrzynki na listy |
 | `mecz.js` | mecz na boisku: Derby Stara Łubianka, rywale, piłka, sędzia, trener, kibice i tablica wyników |
+| `zniszcz.js`, `drobnica.js` | zderzenia pojazdów, łamanie słupów, latarni, znaków i płotów, zgłoszenia na policję |
+| `kosciol.js` | wnętrze kościoła i ludzie w środku |
+| `tiry.js` | tirowcy na stacji i Shakira z Piły |
+| `swiatlo.js` | światło latarni: smugi liczone wzdłuż promienia, poświata i plamy na jezdni |
+| `bron.js` | przedmioty do walki wręcz: znajdowanie, wyrywanie z ręki, zużycie |
+| `wsparcie.js` | trzy fale wsparcia policji po pobiciu patrolu |
 | `uzywki.js`, `fx.js` | picie i palenie, dym, kurz i iskry |
 | `dzwiek.js`, `dzwieki.js` | odtwarzanie dźwięków i same próbki |
 | `trojka.js`, `postacie/` | Walenty, Fikoł i Baryła: dialogi, profile JSON, nagrania i porównanie głosów |

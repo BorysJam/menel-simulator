@@ -10,7 +10,7 @@ function makeTex(n,fn,nk=2){ // fn(u,v)->[r,g,b,h] 0..1, kafelkowalne
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const q=fn(i/n,j/n),k=j*n+i;h[k]=q[3];for(let z=0;z<3;z++)im.data[k*4+z]=Math.max(0,Math.min(255,q[z]*255));im.data[k*4+3]=255}
   x.putImageData(im,0,0);const d=document.createElement('canvas');d.width=d.height=n;const y=d.getContext('2d'),nm=y.createImageData(n,n);
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const k=j*n+i,dx=(h[j*n+(i+1)%n]-h[j*n+(i+n-1)%n])*nk*n/128,dy=(h[((j+1)%n)*n+i]-h[((j+n-1)%n)*n+i])*nk*n/128,l=Math.hypot(dx,dy,1);nm.data[k*4]=(-dx/l*.5+.5)*255;nm.data[k*4+1]=(dy/l*.5+.5)*255;nm.data[k*4+2]=(1/l*.5+.5)*255;nm.data[k*4+3]=255}
-  y.putImageData(nm,0,0);const T=(cv,s)=>{const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(s)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+  y.putImageData(nm,0,0);const T=(cv,s)=>{const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(s)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=G3.q>1?16:8;return t};
   return{map:T(c,1),normalMap:T(d)}}
 const g3=(r,g,b,k)=>[r*k,g*k,b*k];
 // mgła z poświatą słońca: patrząc pod światło powietrze jaśnieje i się ociepla
@@ -33,7 +33,7 @@ const SWIATLO={lisc:k=>`#include <lights_fragment_end>
 reflectedLight.indirectDiffuse+=diffuseColor.rgb*hemisphereLights[0].skyColor*vec3(.95,1.,.8)*${(k*.9).toFixed(3)};
 #endif`,
  rant:k=>`#include <lights_fragment_end>
-{vec3 vv=normalize(vViewPosition);float fr=pow(1.-max(dot(normal,vv),0.),3.5);
+{vec3 vv=normalize(vViewPosition);float fr=pow(max(0.,1.-max(dot(normal,vv),0.)),3.5);
 #if NUM_HEMI_LIGHTS > 0
 reflectedLight.indirectDiffuse+=(diffuseColor.rgb*.6+.05)*hemisphereLights[0].skyColor*fr*${k.toFixed(2)};
 #endif
@@ -101,13 +101,13 @@ function buildMats(q){
  // okna
  const wc=document.createElement('canvas');wc.width=512;wc.height=128;const x=wc.getContext('2d'),ec=document.createElement('canvas');ec.width=512;ec.height=128;const y=ec.getContext('2d');y.fillRect(0,0,512,128);
  for(let i=0;i<4;i++){const o=i*128;x.fillStyle='#f1efea';x.fillRect(o,0,128,128);const g=x.createLinearGradient(o,0,o+60,128);g.addColorStop(0,'#3a4650');g.addColorStop(1,'#1c2228');for(const[a,w]of[[9,52],[67,52]]){x.fillStyle=g;x.fillRect(o+a,9,w,110);const c=['#e9e5dc','#d8cdb8','#c9d2d6','#efeae0'][i];x.fillStyle=c;x.globalAlpha=.75;if(i!==2){for(let k=0;k<6;k++)x.fillRect(o+a+(a<20?0:w-22)+k*3.8,9,2.6,110)}else x.fillRect(o+a,9,w,34);x.globalAlpha=1;if(i===1&&a>20){x.fillStyle='#4f7a3c';x.beginPath();x.arc(o+a+22,100,13,0,7);x.fill();x.fillStyle='#a8593a';x.fillRect(o+a+14,104,17,15)}y.fillStyle='#ffd89a';y.fillRect(o+a,9,w,110);y.fillStyle='#c98f4a';y.fillRect(o+a+(a<20?0:w-22),9,22,110)}}
- const T=(c,s)=>{const t=new THREE.CanvasTexture(c);if(s)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+ const T=(c,s)=>{const t=new THREE.CanvasTexture(c);if(s)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=G3.q>1?16:8;return t};
  const w=()=>patch(new THREE.MeshStandardMaterial({map:T(wc,1),emissiveMap:T(ec,1),emissive:0xffffff,emissiveIntensity:0,roughness:.12,metalness:.15,envMapIntensity:1.4}),{snow:0});M.winA=w();M.winB=w();
  M.glass=new THREE.MeshPhysicalMaterial({color:0xcfe0e4,transparent:true,opacity:.22,roughness:.03,metalness:0,envMapIntensity:1.6,depthWrite:false,side:2});
  M.grassTex=gra;M.dirtTex=dir;return M}
 
 function sign(txt,w,h,bg,fg,o={}){const c=document.createElement('canvas'),k=Math.min(220,1024/w);c.width=w*k;c.height=h*k;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,c.width,c.height);if(o.border){x.strokeStyle=fg;x.lineWidth=c.height*.04;x.strokeRect(c.height*.05,c.height*.05,c.width-c.height*.1,c.height*.9)}x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';const L=[].concat(txt),lh=c.height/(L.length+.35);L.forEach((t,i)=>{const big=o.big&&i===0?1.25:1;x.font=`${o.wt||800} ${lh*.72*big}px Overpass,Arial,sans-serif`;x.fillText(t,c.width/2,lh*(i+.7),c.width*.92)});
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.55,emissive:o.glow?0xffffff:0,emissiveMap:o.glow?t:null,emissiveIntensity:0}));m.userData.glow=o.glow;return m}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=G3.q>1?16:8;const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.55,emissive:o.glow?0xffffff:0,emissiveMap:o.glow?t:null,emissiveIntensity:0}));m.userData.glow=o.glow;return m}
 
 // ---------- sklep „Szatan”: własny znak (diabeł w kaszkiecie) i pasy ognia ----------
 function devil(x,cx,cy,r){x.save();x.translate(cx,cy);x.scale(r/50,r/50);x.lineJoin=x.lineCap='round';const I='#1d0709',P=(f,d,w=4)=>{const p=new Path2D(d);x.fillStyle=f;x.fill(p);if(w){x.strokeStyle=I;x.lineWidth=w;x.stroke(p)}};

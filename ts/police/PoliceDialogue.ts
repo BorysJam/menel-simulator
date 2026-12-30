@@ -22,6 +22,7 @@ const LINES: Record<string, string[]> = {
   greetAuto: ['Dzień dobry. Czy to pańskie auto? Podpowiem: właściciel stoi w kapciach przy bramie i płacze.', 'Prawo jazdy, dowód rejestracyjny, polisa. Nie ma? To może chociaż kluczyki? Też nie. No to mamy komplet.'],
   greetJazda: ['Dzień dobry. Jechał pan jak radio na baterie: raz szybko, raz wcale. Dmuchamy.', 'Pan widział znak? Wszystkie trzy pan widział, bo wszystkie trzy leżą.'],
   greetPotracenie: ['Człowiek leży, auto ma wgniecenie, a pan ma minę. Wszystko mi pasuje. Zapraszam z nami.', 'Potrącenie i ucieczka. Pogotowie mówi, że będzie chodził. Pan przez jakiś czas nie.'],
+  greetZniszczenie: ['Dzień dobry. Słup leży, płot leży, pan stoi. Jedyna rzecz w tej wsi, która jeszcze stoi. Proszę to wyjaśnić.', 'Dzień dobry. Dostaliśmy zgłoszenie, że ktoś przestawia latarnie. Na leżąco.', 'Ten płot stał tu od osiemdziesiątego czwartego. Przeżył dwie wichury i jednego sołtysa. Pana nie przeżył.'],
   greetHalas: ['Dzień dobry. Mamy zgłoszenie o hałasie. Dzwoniły trzy osoby i jeden organista.', 'Dzień dobry. Ładnie pan śpiewa. To znaczy głośno.'],
   greetRutyna: ['Dzień dobry, rutynowa kontrola. Proszę się nie denerwować, nam się po prostu nudzi.', 'Dzień dobry. Sierżant Bączek, posterunkowa Wróbel. Chwilkę zajmiemy.'],
   regular: ['Pan znowu pod tym Szatanem? ', 'O, dzień dobry, panie stały kliencie. ', 'Wróbel, nie wyciągaj notesu, tego pana mam na pamięć. ', 'My się już chyba powinniśmy mówić po imieniu. '],
