@@ -62,17 +62,7 @@ function okolica(scene,Q){
   W.places.trybuna=pt(mid-20,H+1.4);out(k)}
  // ===== plac przed sklepem =====
  {const k=kit(),{b,c,r}=k,P=(x,z)=>SX(x,z),B=(x,y,z,w,h,d,col,m)=>{const p=P(x,z);b(p[0],y,p[1],w,h,d,col,Math.PI+.066+Math.PI/2,m)};
-  // skrzynki po piwie, zamrażarka z lodami, stojak z gazetami, palety, miotła, wycieraczka
-  for(let i=0;i<5;i++){B(6.95,.02+i*.27,-.62,.4,.25,.3,i%2?'#1c6a5e':'#1d2c5e')}for(let i=0;i<3;i++)B(7.4,.02+i*.27,-.62,.4,.25,.3,'#1c6a5e');addRect(...P(7.15,-.62),.95,.4,1.64);
-  B(1.05,0,-1.05,.01,.01,.01,'#fff');B(3.85,.065,-.75,1.5,.02,.8,'#3a3230');{const p=P(2.62,-.42);r([p[0],.02,p[1]],[p[0]+.1,1.35,p[1]+.05],.014,'#c8a06a');b(p[0],.02,p[1],.1,.16,.34,'#b8321e')}
-  B(5.35,.06,-.45,.7,.95,.34,'#4a4f55',k.S);for(let i=0;i<4;i++)for(let j=0;j<3;j++)B(5.13+j*.22,.3+i*.2,-.62-.0,.18,.16,.02,['#e8e2d0','#c8321e','#2a62a8','#f0c62a','#e8e2d0'][(i*2+j)%5]);sg(['GŁOS GMINY','z wczoraj, po 1 zł'],.62,.2,'#c8321e','#fff',P(5.35,-.645)[0],1.12,P(5.35,-.645)[1],SANG+Math.PI);
-  // stolik z parasolem i plastikowe krzesła
-  const[tx,tz]=[-4.6,14.6];c(tx,.36,tz,.035,.72,'#e8e8e4');c(tx,.73,tz,.45,.03,'#f2f2ee');c(tx,.03,tz,.25,.06,'#55595c');c(tx,1.55,tz,.022,1.7,'#c8ccd0',k.S);k.L.push({g:new THREE.ConeGeometry(1.35,.42,8,1,true),c:'#1c6a5e',m:M4(tx,2.45,tz)},{g:new THREE.ConeGeometry(1.36,.42,8,1,true).scale(-1,1,1),c:'#17564d',m:M4(tx,2.44,tz)});for(let i=0;i<8;i++){const a=i*.7854+.39;k.L.push({g:new THREE.PlaneGeometry(.98,.16),c:i%2?'#f2d27a':'#1c6a5e',m:M4(tx+Math.sin(a)*1.24,2.17,tz+Math.cos(a)*1.24,0,a)})}addRect(tx,tz,.7,.7,0);
-  for(const[x,z,a]of[[-5.5,14.2,1.9],[-3.75,14.2,-1.2],[-4.5,15.55,3.1]]){const C=Math.cos(a),S=Math.sin(a),o=(q,w)=>[x+C*q+S*w,z-S*q+C*w],q=(px,pz,y,w,h,d,rx=0)=>{const p=o(px,pz);k.L.push({g:new THREE.BoxGeometry(w,h,d),c:'#eef0ec',m:new THREE.Matrix4().makeTranslation(p[0],y,p[1]).multiply(new THREE.Matrix4().makeRotationY(a)).multiply(new THREE.Matrix4().makeRotationX(rx))})};q(0,0,.43,.44,.03,.42);q(0,-.22,.68,.44,.48,.03,-.18);for(const s of[-.2,.2]){q(s,.17,.21,.035,.43,.035);q(s,-.18,.21,.035,.43,.035);q(s*1.12,0,.62,.035,.03,.4)}addRect(x,z,.45,.45,0)}
-  // puszki i popielniczka na stole
-  for(const[kk,x,z]of[['gminne',.12,.1],['kapral',-.15,.05],['gminne',.02,-.18]]){const m=TOWAR.mesh(kk);m.position.set(tx+x,.745,tz+z);g.add(m)}c(tx-.1,.76,tz-.2,.055,.03,'#8a2a1e');
-  // skrzynki z jabłkami i ziemniaki na sprzedaż, donice z pelargonią
-  for(const[x,z]of[[2.0,-2.25],[5.65,-2.25]]){const p=P(x,z);c(p[0],.2,p[1],.24,.4,'#a8623a',k.L,0,0,.28);for(let i=0;i<11;i++){const a=i*2.4,q=Math.sqrt(i)*.07;k.L.push({g:new THREE.SphereGeometry(.07,8,6),c:i%3?'#3f7a32':'#d8324a',m:M4(p[0]+Math.cos(a)*q,.45+(i%3)*.06,p[1]+Math.sin(a)*q)})}}
+  B(3.85,.065,-.95,1.5,.02,.8,'#3a3230');void sg;void c;void r;
   out(k)}
  // ===== ognisko na pustym, zmyślonym placu przy polnej drodze =====
  {const Pk=W.roads.find(r=>r.n==='Polna').p;let best=null;for(let i=2;i<Pk.length;i++){const[a,b]=[Pk[i-1],Pk[i]];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let t=0;t<L;t+=4)for(const s of[-1,1])for(const o of[13,17,21]){const x=a[0]+(b[0]-a[0])*t/L-(b[1]-a[1])/L*s*o,z=a[1]+(b[1]-a[1])*t/L+(b[0]-a[0])/L*s*o;if(Math.hypot(x,z)>190)continue;let hd=99;for(const h of W.houses)hd=Math.min(hd,Math.hypot(h.cx-x,h.cz-z)-Math.max(h.w,h.d)/2);if(hd<8)continue;let ok=1;for(let q=0;q<10&&ok;q++){const X=x+Math.cos(q*.628)*3.6,Z=z+Math.sin(q*.628)*3.6,c2=W.occ(X,Z),cc=collide(X,Z,.6);if(c2[0]||c2[1]||Math.hypot(cc[0]-X,cc[1]-Z)>.02)ok=0}if(!ok)continue;const sc=hd-Math.hypot(x,z)*.12;if(!best||sc>best[2])best=[x,z,sc]}}

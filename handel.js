@@ -13,7 +13,7 @@ function handelInit(G,H){
  const L=X.L=[
   {n:mk('bolo','Bolo „Dobra Cena”','naprawa radiów i nie tylko',{coat:'#4a3324',top:'skora',in:'#8a2a2a',pants:'#2a2c30',hs:'bald',tache:'#2a2018',stub:1,fat:.85,skin:'#cf9c7c',h:1.02,glass:1,sho:'but'}),p:()=>W.places.paserN,a:()=>W.paserA,h:[10,23],q:'lada'},
   {n:mk('jadzia','Pani Jadzia','U Jadzi, centrum handlowe wsi',{f:1,coat:'#2f6a5a',top:'kardigan',pants:'#3a3440',hs:'bun',hair:'#c9a064',fat:.7,h:.94,glass:1,apron:'#2a4a7a'}),p:()=>W.places.jadziaN,a:()=>Math.atan2(W.places.jadzia[0]-W.places.jadziaN[0],W.places.jadzia[1]-W.places.jadziaN[1]),h:[8,18],q:'drzwi'},
-  {n:mk('stenia','Pani Stenia','sklep „Smaczek”',{f:1,coat:'#b8506a',top:'polar',pants:'#2c3040',hs:'long',hair:'#5a2a1c',fat:.9,h:.92,apron:'#f0e6d0'}),p:()=>W.places.smaczek,h:[6,17],q:'drzwi'},
+  {n:mk('stenia','Pani Stenia','sklep „Smaczek”',{f:1,coat:'#b8506a',top:'polar',pants:'#2c3040',hs:'long',hair:'#5a2a1c',fat:.9,h:.92,apron:'#f0e6d0'}),p:()=>W.places.smaczekN,a:()=>W.smaA,h:[6,17],q:'lada'},
   {n:mk('cichy','Magister Cichy','punkt apteczny',{coat:'#eef0f2',top:'plaszcz',in:'#7a9ab8',pants:'#4a4e58',hs:'short',hair:'#9a948a',glass:1,h:1.0,fat:.1,long:1}),p:()=>W.places.apteka,h:[9,16],q:'drzwi'},
   {n:mk('walenty','Walenty','pilnuje, żeby był porządek',{coat:'#5a5f66',top:'bezr',in:'#d8d2c0',pants:'#3a3630',bot:'sztruks',hat:'beanie',hc:'#24324a',hair:'#8a847a',tache:0,stub:0,glass:0,fat:.35,h:.99,age:.8,sho:'but'}),p:()=>X.PLAC[0],h:[8,20],q:'trojka'},
   {n:mk('fikol','Fikoł','wolny strzelec, głównie z procy',{coat:'#d06a1e',top:'bluza',in:'#1c2a3a',pants:'#5a6a4a',bot:'moro',hs:'tail',hair:'#8a5a2a',beard:'#8a5a2a',fat:0,h:1.03,sho:'adi',shoe:'#c8c0a8'}),p:()=>X.PLAC[1],h:[9,22],q:'trojka'},
@@ -33,7 +33,7 @@ function handelInit(G,H){
  const oc=G.chance;G.chance=p=>oc(p+(G.has('kapsel')?.05:0));
  // ---- wiejskie sklepy: jeden mechanizm, trzy lady
  const SKL={jadzia:{t:'U Jadzi',sub:'Od gwoździa po śpiwór. Jadzia ma wszystko, tylko nie ma gdzie',adr:'Kościuszkowców, biały dom z gankiem',kas:'Jadzia',SH:[['Na grzbiet i na noc',['czapkaz','rekawice','koc','buty','spiwor']],['Gospodarstwo',['latarka','mydlo','dezodorant','kwiaty','zdrapka']]],st:'Reklamacje tylko z uśmiechem.'},
-  stenia:{t:'Smaczek',sub:'Pierogi lepione rano, plotki całą dobę',adr:'pawilon, wejście pod łukiem',kas:'Stenia',SH:[['Świeże',['drozdzowka','chalka','pierogi','bulka','chleb']],['Zimne',['oranzada','kefir','woda','kielbasa','ogorki']]],st:'Zwrotów nie ma, dokładka jest.'},
+  stenia:{t:'Smaczek',sub:'Pierogi lepione rano, plotki całą dobę',adr:'pawilon, wejdź do środka',kas:'Stenia',SH:[['Świeże',['drozdzowka','chalka','pierogi','bulka','chleb']],['Zimne',['oranzada','kefir','woda','kielbasa','ogorki']]],st:'Zwrotów nie ma, dokładka jest.'},
   cichy:{t:'Punkt apteczny',sub:'Magister mówi szeptem, bo „ludzie słuchają”',adr:'pawilon, drzwi z plusem',kas:'mgr Cichy',SH:[['Na wczoraj',['elektrolity','witaminy','woda']],['Na po bójce',['apteczka','masc','ochraniacz']]],st:'Przed użyciem zapytaj Zbyszka, co mu pomogło, i zrób odwrotnie.'}};X.SKL=SKL;ITEMS.koc.p=26;ITEMS.buty.p=34;ITEMS.ogorki.p=6.5;
  const znizka=k=>1-(S().f.soltys==='bozena'?.1:0);
  const sklep=(id,n)=>{const q=SKL[id];G.shop({id,n:q.t,sub:q.sub,adr:q.adr,kas:q.kas,SH:q.SH,st:q.st,m:znizka()})};
