@@ -139,6 +139,9 @@ const LINES = {
     staffTime: ['Zostało {v}. Proszę się położyć, wtedy szybciej schodzi. Sprawdzone na pokoleniach.', '{v}. Zegar mamy jeden dla wszystkich, nikogo nie faworyzuje.'],
     staffWater: ['Woda jest w kranie. Piłem, żyję. Kawa jest tylko dla obsługi i dla tych, co nie śpiewają.', 'Proszę, kubek. Plastikowy, bo szklane się u nas nie sprawdziły w dziewięćdziesiątym czwartym.'],
     staffOut: ['No, wygląda pan już jak ktoś, kogo można wypuścić między ludzi. Pasek, sznurowadła, reszta w koszyku.', 'Pobudka. Koniec turnusu. Proszę sprawdzić rzeczy i podpisać tu, gdzie krzyżyk. Nie, nie krzyżykiem.', 'Zero koma nic. Gratuluję, jest pan wolny. Śniadania nie ma, ale za rogiem jest piekarnia.'],
+    staffGo: ['Proszę za mną, prosto żółtą linią. Pierwszy raz dziś pójdzie pan prosto.', 'Zapraszam do rejestracji. Pani Iwona już szuka pańskiego koszyka.', 'Idziemy. Spokojnie, tam jest próg. Wszyscy o nim zapominają.'],
+    staffDesk: ['Dzień dobry. Mam tu pański depozyt i kartę wypisu. Rzeczy sprawdzamy, kartę podpisujemy, drzwi są po lewej.', 'Proszę podejść. Pasek, sznurowadła, zawartość kieszeni. Wszystko opisane, nawet to, czego opisać się nie dało.', 'O, dużo lepszy kolor. Jeszcze tylko jeden podpis i jest pan wolnym człowiekiem.'],
+    staffDone: ['Dziękuję, wszystko się zgadza. Bus do Starej Łubianki stoi przed bramą. Proszę dużo pić. Wody.', 'Komplet. Kolega otworzy panu drzwi. Życzę dobrego dnia i niech mi się pan tu nie śni.', 'I po wszystkim. Gdyby kiedyś chciał pan pogadać o piciu, to numer jest na odwrocie karty. Mówię poważnie.'],
     staffBye: ['I żebyśmy się nie widzieli. Bez urazy, bardzo miło było.', 'Do domu, panie. Zupa, prysznic, łóżko. Dokładnie tak, bez żadnych przystanków pod Szatanem.', 'Proszę o siebie dbać. Mówię to każdemu, ale panu mówię głośniej.'],
     dream: ['Śni ci się, że Bożena skanuje chmurę. Chmura nie ma kodu.', 'Śni ci się butelkomat, który oddaje całe dzieciństwo.', 'Śni ci się, że sołtys wygłasza przemówienie do kostki brukowej. Kostka płacze.', 'Śni ci się pierogarnia. Wszystkie stoliki wolne.', 'Śni ci się, że Prezes, ten gołąb, wypisuje mandaty.', 'Nic ci się nie śni. Dawno tak dobrze nie było.'],
     window: ['Podwórko, śmietnik i kot, który może wyjść, kiedy chce. Kot o tym wie.', 'Za kratą widać kawałek Piły. Akurat ten, którego nie dają na pocztówki.', 'Ktoś na dole pali i patrzy w górę. Machasz. Nie odmachuje, ale widać, że rozważa.'],
@@ -574,6 +577,7 @@ class DetoxCenter {
         this.dreamT = 0;
         this.visitor = null;
         this.out = null;
+        this.exitOpen = 0;
         this.lamp = 1;
         this.talkN = null;
     }
@@ -657,7 +661,7 @@ class DetoxCenter {
         } });
         const wall = (w, h, y0 = 0) => { const g = new THREE.PlaneGeometry(w, h), u = g.attributes.uv; for (let i = 0; i < u.count; i++)
             u.setXY(i, u.getX(i) * w / 2.8, (y0 + u.getY(i) * h) / 2.8); return g; };
-        const mWall = mat({ map: wallTex, roughness: 0.62 }), mCeil = mat({ color: 0xd9d6ca, roughness: 0.95 }), mSteel = mat({ color: 0xb4b8b8, roughness: 0.38, metalness: 0.35, envMapIntensity: 0.35 }), mVC = mat({ vertexColors: true, roughness: 0.7 });
+        const mWall = mat({ map: wallTex, roughness: 0.62 }), mCeil = mat({ color: 0xd9d6ca, roughness: 0.95, emissive: 0xc8cabb, emissiveIntensity: 0.13 }), mSteel = mat({ color: 0xb4b8b8, roughness: 0.38, metalness: 0.35, envMapIntensity: 0.35 }), mVC = mat({ vertexColors: true, roughness: 0.7 });
         const add = (g, m, x, y, z, ry = 0, rx = 0, sh = true) => { const q = new THREE.Mesh(g, m); q.position.set(x, y, z); q.rotation.set(rx, ry, 0, 'YXZ'); q.receiveShadow = true; q.castShadow = sh; root.add(q); return q; };
         /** Kawałek ściany zwrócony w stronę ry, z grubością od tyłu. */
         const W1 = (x0, z0, x1, z1, y0, y1, face) => { const w = Math.hypot(x1 - x0, z1 - z0); add(wall(w, y1 - y0, y0), mWall, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, face); };
@@ -681,14 +685,24 @@ class DetoxCenter {
         const cz = B + 0.16, C0 = -4, C1 = 12, CB = cz + 2.1;
         W1(C0, cz, 0, cz, 0, H, S);
         W1(A, cz, C1, cz, 0, H, S);
-        W1(C0, CB, C1, CB, 0, H, N);
+        W1(C0, CB, 8.2, CB, 0, H, N);
+        W1(10.4, CB, C1, CB, 0, H, N);
+        W1(8.2, CB, 10.4, CB, 2.25, H, N);
+        const AB = CB + 1.9;
+        W1(8.2, AB, 10.4, AB, 0, H, N);
+        W1(8.2, CB, 8.2, AB, 0, H, E);
+        W1(10.4, CB, 10.4, AB, 0, H, Wt);
         W1(C0, cz, C0, CB, 0, H, E);
-        W1(C1, cz, C1, CB, 0, H, Wt);
+        W1(C1, cz, C1, 5.46, 0, H, Wt);
+        W1(C1, 6.56, C1, CB, 0, H, Wt);
+        W1(C1, 5.46, C1, 6.56, 2.12, H, Wt);
         const fg = (w, d) => { const g = new THREE.PlaneGeometry(w, d), u = g.attributes.uv; for (let i = 0; i < u.count; i++)
             u.setXY(i, u.getX(i) * w / 2.4, u.getY(i) * d / 2.4); return g; };
         const mFl = mat({ map: floorTex, roughness: 0.42, envMapIntensity: 0.35 });
         add(fg(A, B), mFl, A / 2, 0, B / 2, 0, -Math.PI / 2);
         add(fg(C1 - C0, CB - B), mFl, (C0 + C1) / 2, 0, (B + CB) / 2, 0, -Math.PI / 2);
+        add(fg(2.2, 1.9), mFl, 9.3, 0, CB + 0.95, 0, -Math.PI / 2);
+        add(new THREE.BoxGeometry(2.4, 0.12, 2), mCeil, 9.3, H + 0.06, CB + 0.95);
         add(new THREE.BoxGeometry(A + 0.4, 0.12, B + 0.2), mCeil, A / 2, H + 0.06, B / 2);
         add(new THREE.BoxGeometry(C1 - C0, 0.12, 2.5), mCeil, (C0 + C1) / 2, H + 0.06, cz + 1.05);
         // bryła na zewnątrz, żeby słońce wpadało tylko oknem
@@ -821,11 +835,48 @@ class DetoxCenter {
             tb(0.018, 0.45, x, 0.225, CB - 0.42);
             tb(0.018, 0.9, x, 0.45, CB - 0.1);
         }
-        b(0.6, 1.02, 1.5, 9.2, 0.51, CB - 0.85, '#a98d62');
-        b(0.72, 0.04, 1.6, 9.2, 1.04, CB - 0.85, '#d9d2be');
-        b(0.05, 0.34, 0.46, 9.3, 1.24, CB - 0.65, '#23262a', 0.3);
-        b(0.3, 0.015, 0.22, 9.1, 1.07, CB - 1.15, '#f4f1e4', 0.2);
-        cy(0.04, 0.09, 9.05, 1.1, CB - 0.45, '#c4552f');
+        // rejestracja we wnęce: lada równo ze ścianą, korytarz zostaje wolny na całej szerokości
+        b(2.16, 1.0, 0.42, 9.3, 0.5, CB + 0.05, '#a98d62');
+        b(2.18, 0.045, 0.56, 9.3, 1.02, CB + 0.03, '#ddd6c2');
+        b(2.16, 0.09, 0.44, 9.3, 0.045, CB + 0.05, '#5d5140');
+        for (let i = 0; i < 4; i++)
+            b(0.46, 0.72, 0.02, 8.52 + i * 0.52, 0.54, CB - 0.165, '#b99c70');
+        for (const x of [8.24, 10.36])
+            b(0.07, 2.25, 0.2, x, 1.125, CB, '#5b6c65');
+        b(2.2, 0.07, 0.2, 9.3, 2.24, CB, '#5b6c65');
+        b(0.5, 0.32, 0.035, 10.02, 1.33, CB + 0.14, '#23262a', 0.35);
+        b(0.06, 0.14, 0.05, 10.02, 1.11, CB + 0.16, '#2c2f33');
+        b(0.24, 0.02, 0.16, 10.0, 1.055, CB + 0.18, '#2c2f33', 0.35);
+        b(0.23, 0.008, 0.32, 9.25, 1.047, CB - 0.05, '#f6f3e8', 0.08);
+        cy(0.006, 0.14, 9.42, 1.055, CB - 0.06, '#1f3f8f', Math.PI / 2, 0.5);
+        b(0.07, 0.05, 0.05, 9.66, 1.068, CB + 0.02, '#7a2a24');
+        cy(0.018, 0.07, 9.66, 1.12, CB + 0.02, '#2a2a2c');
+        cy(0.045, 0.03, 9.86, 1.06, CB - 0.1, '#c9a23a');
+        cy(0.01, 0.02, 9.86, 1.085, CB - 0.1, '#e8d9a0');
+        // koszyk z rzeczami: pasek, sznurowadła, klucze
+        b(0.42, 0.012, 0.3, 8.72, 1.05, CB, '#3f6f8f');
+        for (const q of [-1, 1]) {
+            b(0.42, 0.12, 0.012, 8.72, 1.105, CB + q * 0.15, '#4d82a6');
+            b(0.012, 0.12, 0.3, 8.72 + q * 0.21, 1.105, CB, '#4d82a6');
+        }
+        L.push({ g: new THREE.TorusGeometry(0.075, 0.016, 8, 22), c: '#4a2f1c', m: M4(8.64, 1.075, CB + 0.02, Math.PI / 2) }, { g: new THREE.TorusGeometry(0.05, 0.005, 6, 18), c: '#e8e4d8', m: M4(8.82, 1.07, CB - 0.05, Math.PI / 2) }, { g: new THREE.TorusGeometry(0.035, 0.005, 6, 16), c: '#e8e4d8', m: M4(8.84, 1.075, CB + 0.05, 1.3) });
+        // zaplecze: regał z segregatorami i szafki depozytowe
+        b(1.0, 0.03, 0.3, 8.78, 1.25, AB - 0.17, '#c9b58c');
+        b(1.0, 0.03, 0.3, 8.78, 1.68, AB - 0.17, '#c9b58c');
+        for (let k = 0; k < 2; k++)
+            for (let i = 0; i < 11; i++)
+                b(0.07, 0.31, 0.24, 8.35 + i * 0.085, 1.425 + k * 0.43, AB - 0.17, ['#3a5a7a', '#7a3a32', '#3f6a4a', '#8a7a4a', '#4a4a52'][(i * 3 + k * 2) % 5]);
+        for (let i = 0; i < 4; i++)
+            for (let k = 0; k < 6; k++) {
+                b(0.235, 0.27, 0.3, 9.48 + i * 0.245, 0.55 + k * 0.28, AB - 0.16, '#8d9a96');
+                b(0.215, 0.25, 0.012, 9.48 + i * 0.245, 0.55 + k * 0.28, AB - 0.316, '#a9b6b1');
+                b(0.02, 0.035, 0.012, 9.55 + i * 0.245, 0.54 + k * 0.28, AB - 0.326, '#3a4042');
+            }
+        cy(0.13, 0.03, 9.3, 2.35, AB - 0.02, '#f2f0e6', Math.PI / 2);
+        b(0.012, 0.08, 0.01, 9.3, 2.38, AB - 0.04, '#1a1c1e');
+        b(0.055, 0.012, 0.01, 9.325, 2.35, AB - 0.04, '#1a1c1e');
+        // żółta linia prowadząca do wyjścia
+        b(7.6, 0.004, 0.07, 8.1, 0.003, 5.32, '#e0b423');
         b(0.18, 0.5, 0.18, -3.6, 1.0, CB - 0.12, '#b8281e');
         const sg = (t, w, h, bg, fgc, x, y, z, ry, o = {}) => { const m = sign(t, w, h, bg, fgc, o); m.material.envMapIntensity = 0.25; m.position.set(x, y, z); m.rotation.y = ry; root.add(m); };
         sg(['REGULAMIN SALI', '1. Leżymy.', '2. Nie śpiewamy.', '3. Bis też nie.', '4. Kaloryfer nie jest telefonem.'], 0.62, 0.8, '#f4f1e2', '#23303a', A - 0.02, 1.72, 1.9, Wt);
@@ -834,7 +885,13 @@ class DetoxCenter {
         sg(['PROSZĘ NIE PUKAĆ', 'I TAK SŁYSZYMY'], 0.6, 0.22, '#fff6c8', '#3a2a1a', 6.6, 1.6, cz + 0.02, S);
         sg('WYJŚCIE', 0.6, 0.2, '#1f7a4a', '#fff', C1 - 0.03, 2.35, cz + 1.05, Wt, { glow: 1 });
         sg(['TU BYŁ RYSIEK', 'i tu też'], 0.42, 0.2, '#94a58f', '#4a5548', 0.012, 1.12, 2.55, E);
-        b(0.05, 2.1, 1.1, C1 - 0.03, 1.05, cz + 1.05, '#7a5a3a');
+        sg('REJESTRACJA I DEPOZYT', 1.7, 0.26, '#2f4a5a', '#fff', 9.3, 2.5, CB - 0.02, N);
+        sg(['WYPISY', 'od świtu do skutku'], 0.4, 0.22, '#fff6c8', '#3a2a1a', 10.6, 1.62, CB - 0.02, N);
+        for (const z of [5.44, 6.58])
+            b(0.2, 2.12, 0.06, C1, 1.06, z, '#5b6c65');
+        b(0.2, 0.06, 1.2, C1, 2.13, 6.01, '#5b6c65');
+        b(0.5, 0.012, 1.0, C1 - 0.42, 0.006, 6.01, '#3d3a34');
+        this.buildOutside(add, mat, tex, sg);
         const detail = new THREE.Mesh(mergeGeo(L), mVC);
         detail.castShadow = detail.receiveShadow = true;
         root.add(detail);
@@ -875,6 +932,83 @@ class DetoxCenter {
         this.staff = STAFF.map(mk);
         this.staff.forEach(n => n.cop = 1);
     }
+    /** Drzwi wyjściowe i to, co za nimi: podjazd, płot, ulica i bus do domu. */
+    buildOutside(add, mat, tex, sg) {
+        const g = this.exit = new THREE.Group();
+        g.position.set(12, 0, 6.56);
+        this.root.add(g);
+        const L = [], b = (w, h, d, x, y, z, c) => L.push({ g: new THREE.BoxGeometry(w, h, d), c, m: M4(x, y, z) });
+        b(0.05, 0.95, 1.08, 0, 0.5, -0.55, '#3f5f56');
+        for (const z of [-0.07, -1.03])
+            b(0.05, 1.12, 0.12, 0, 1.53, z, '#3f5f56');
+        b(0.05, 0.12, 1.08, 0, 2.03, -0.55, '#3f5f56');
+        for (const x of [-0.05, 0.05]) {
+            b(0.03, 0.05, 0.86, x, 1.02, -0.55, '#c9ced0');
+            b(0.02, 0.16, 1.0, x * 0.6, 0.12, -0.55, '#a8adb0');
+        }
+        const m = new THREE.Mesh(mergeGeo(L), mat({ vertexColors: true, roughness: 0.5, metalness: 0.2, envMapIntensity: 0.4 }));
+        m.castShadow = m.receiveShadow = true;
+        g.add(m);
+        const gl = new THREE.Mesh(new THREE.PlaneGeometry(0.84, 1.0), new THREE.MeshStandardMaterial({ color: 0xcfe0dc, roughness: 0.15, transparent: true, opacity: 0.22, side: 2 }));
+        gl.position.set(0, 1.48, -0.55);
+        gl.rotation.y = Math.PI / 2;
+        g.add(gl);
+        const pave = tex(512, 512, (x) => { x.fillStyle = '#8f8b82'; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 8; i++)
+            for (let j = 0; j < 4; j++) {
+                const q = 128 + ((i * 37 + j * 71) % 9) * 4;
+                x.fillStyle = `rgb(${q},${q - 3},${q - 10})`;
+                x.fillRect((j * 128 + (i % 2) * 64) % 512 + 2, i * 64 + 2, 124, 60);
+            } }, 9, 9), pl = (w, d, x, y, z, o) => add(new THREE.PlaneGeometry(w, d), mat({ envMapIntensity: 0.8, roughness: 0.95, ...o }), x, y, z, 0, -Math.PI / 2, false), bx = (w, h, d, x, y, z, c, o = {}) => add(new THREE.BoxGeometry(w, h, d), mat({ color: c, envMapIntensity: 0.8, ...o }), x, y, z);
+        pl(9, 30, 16.6, -0.015, 6, { map: pave });
+        pl(8, 60, 25.1, -0.05, 6, { color: 0x55565a });
+        pl(40, 60, 49, -0.03, 6, { color: 0x6f7d4a });
+        bx(0.16, 0.12, 60, 21.1, -0.03, 6, 0xb5b1a6);
+        // daszek nad drzwiami, elewacja, ławka, płot z otwartą bramą
+        bx(1.5, 0.08, 1.9, 12.9, 2.42, 6.01, 0x5b6c65);
+        bx(0.2, 3.4, 8, 12.16, 1.7, 1.4, 0xc9bfa6);
+        bx(0.2, 3.4, 8, 12.16, 1.7, 10.62, 0xc9bfa6);
+        bx(0.2, 1.1, 1.24, 12.16, 2.75, 6.01, 0xc9bfa6);
+        for (let k = -4; k < 7; k++) {
+            if (k === 1 || k === 2)
+                continue;
+            bx(0.08, 1.35, 0.08, 20.3, 0.67, k * 2 + 1.6, 0x5a6a62);
+            bx(0.03, 0.05, 2, 20.3, 1.2, k * 2 + 2.6, 0x5a6a62);
+            bx(0.03, 0.05, 2, 20.3, 0.3, k * 2 + 2.6, 0x5a6a62);
+            for (let i = 1; i < 10; i++)
+                bx(0.02, 1.0, 0.02, 20.3, 0.72, k * 2 + 1.6 + i * 0.2, 0x5a6a62);
+        }
+        bx(0.45, 0.06, 1.7, 13.2, 0.45, 9.2, 0x9a7a4e);
+        for (const z of [8.5, 9.9])
+            bx(0.4, 0.45, 0.06, 13.2, 0.22, z, 0x4a4f4c);
+        sg(['IZBA WYTRZEŹWIEŃ W PILE', 'zapraszamy, ale nie nalegamy'], 1.7, 0.42, '#2f4a5a', '#fff', 20.2, 1.75, 1.7, -Math.PI / 2);
+        const block = tex(1024, 512, (x) => { x.fillStyle = '#cfc4a8'; x.fillRect(0, 0, 1024, 512); x.fillStyle = '#7fa0a8'; x.fillRect(0, 0, 1024, 40); for (let i = 0; i < 12; i++)
+            for (let j = 0; j < 5; j++) {
+                x.fillStyle = (i * 5 + j * 3) % 7 === 0 ? '#ffd890' : '#46525e';
+                x.fillRect(24 + i * 84, 56 + j * 92, 44, 50);
+                x.strokeStyle = '#efece2';
+                x.lineWidth = 5;
+                x.strokeRect(24 + i * 84, 56 + j * 92, 44, 50);
+            } });
+        const w = mat({ color: 0xbdb29a, envMapIntensity: 0.9 });
+        add(new THREE.BoxGeometry(10, 15, 44), [w, mat({ map: block, envMapIntensity: 0.9 }), w, w, w, w], 47, 7.4, 2, 0, 0, false);
+        for (const [z, h] of [[-6, 5], [-1, 6], [14, 5.5], [19, 6.5]]) {
+            const t = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.17, h * 0.5, 8), mat({ color: 0x5e4d40 }));
+            t.position.set(33, h * 0.25, z);
+            this.root.add(t);
+            const c = new THREE.Mesh(new THREE.IcosahedronGeometry(h * 0.3, 2), mat({ color: 0x4f6b34, roughness: 1, envMapIntensity: 0.7 }));
+            c.position.set(33, h * 0.68, z);
+            c.scale.y = 1.2;
+            c.castShadow = true;
+            this.root.add(c);
+        }
+        const bus = car(0xe8e4d6, 'busos');
+        bus.position.set(23, -0.05, 6.4);
+        bus.rotation.y = Math.PI / 2;
+        this.root.add(bus);
+        sg('STARA ŁUBIANKA', 1.3, 0.24, '#14181c', '#ffb82e', 21.95, 1.78, 6.6, -Math.PI / 2, { glow: 1 });
+        bx(0.06, 2.6, 0.06, 20.75, 1.3, 9.2, 0x9aa0a0);
+        sg(['PKS', 'kiedyś przyjedzie'], 0.62, 0.42, '#1f5fa8', '#fff', 20.7, 2.4, 9.2, -Math.PI / 2);
+    }
     // ---------- przyjęcie i powrót po odświeżeniu ----------
     /** Zakłada kartę pobytu. Od tej chwili stan jest w zapisie gry. */
     book(reason) {
@@ -907,8 +1041,11 @@ class DetoxCenter {
         fun.bub.forEach((b) => { b.t = 0; });
         this.timer = new DetentionTimer(this.d);
         this.rest = 'none';
+        if (this.out)
+            this.out.off();
         this.out = null;
         this.open = 0;
+        this.exitOpen = 0;
         this.t = 0;
         this.doorSeg.forEach(q => q.off = false);
         P.cell = 1;
@@ -939,7 +1076,7 @@ class DetoxCenter {
             n.path = null;
             this.settle(n);
         });
-        this.staff.forEach((n, i) => { this.show(n, true); n.g.position.set(this.X(i ? 9.8 : 4.4), 0, this.Z(i ? 6.3 : 5.7)); n.g.pose = i ? 'phone' : 'idle'; n.g.rotation.y = i ? -Math.PI / 2 : Math.PI; n.go = null; });
+        this.staff.forEach((n, i) => { this.show(n, true); n.g.position.set(this.X(i ? 9.25 : 4.4), 0, this.Z(i ? 7.72 : 5.7)); n.g.pose = i ? 'phone' : 'idle'; n.g.rotation.y = Math.PI; n.go = null; });
         this.e.env();
         this.e.save(1);
         UI.detBegin();
@@ -977,7 +1114,8 @@ class DetoxCenter {
         }
     }
     /** Sprząta po izbie, gdy gra zaczyna się poza nią. */
-    leave() { this.inside = false; this.timer = null; this.e.P.cell = 0; document.body.classList.remove('det'); if (this.built) {
+    leave() { if (this.out)
+        this.out.off(); this.out = null; this.inside = false; this.timer = null; this.e.P.cell = 0; document.body.classList.remove('det'); if (this.built) {
         this.people.concat(this.staff).forEach(n => this.show(n, false));
         this.root.visible = false;
     } UI.detEnd(); }
@@ -989,10 +1127,11 @@ class DetoxCenter {
         this.lamp = Math.random() < dt * 0.12 ? 0.25 : Math.min(1, this.lamp + dt * 6);
         this.tube.emissiveIntensity = 3.2 * this.lamp;
         this.door.rotation.y = -this.open * 1.75;
+        this.exit.rotation.y = -this.exitOpen * 1.7;
         this.staffTick(dt, m);
         this.peopleTick(dt, m);
         if (this.out) {
-            this.walkOut(dt);
+            this.releaseTick(dt);
             return;
         }
         if (m)
@@ -1029,15 +1168,8 @@ class DetoxCenter {
     }
     staffTick(dt, m) {
         const [z, i] = this.staff;
-        if (this.out) { // przepuszcza w drzwiach i odprowadza wzrokiem
-            const p = z.g.position, dx = this.X(3.2) - p.x, dz = this.Z(6.2) - p.z, d = Math.hypot(dx, dz), go = this.out.t > 0 && d > 0.1;
-            if (go) {
-                p.x += dx / d * 1.3 * dt;
-                p.z += dz / d * 1.3 * dt;
-            }
-            this.e.turn(z.g, go ? Math.atan2(dx, dz) : Math.atan2(this.e.P.x - p.x, this.e.P.z - p.z), dt * 6);
-            animate(z.g, dt, go ? 1.3 : 0, this.e.T());
-            animate(i.g, dt, 0, this.e.T());
+        if (this.out) {
+            this.escort(dt, z, i);
             return;
         }
         // Zdzisław chodzi korytarzem i zagląda przez szybę
@@ -1211,7 +1343,22 @@ class DetoxCenter {
         if (!this.inside || this.rest === 'none' && !this.out)
             return false;
         const P = this.e.P, k = this.e.RM ? 1 : Math.min(1, dt * 3), [x, z] = DetoxCenter.BEDS[0], T = this.e.T();
-        const to = this.out ? [P.x, 1.64 + Math.sin(this.out.t * 7.4) * 0.016, P.z] : this.rest === 'sit' ? [this.X(x + 0.2), 1.12, this.Z(z + 0.2)] : [this.X(x), 0.68 + Math.sin(T * 1.2) * 0.006, this.Z(z - 0.62)];
+        if (this.out) {
+            const o = this.out, q = this.e.RM ? 1 : Math.min(1, dt * 14), y = 1.64 + (this.e.RM ? 0 : Math.sin(o.bob * 7.2) * 0.013 * Math.min(1, o.v));
+            cam.position.x += (P.x - cam.position.x) * q;
+            cam.position.z += (P.z - cam.position.z) * q;
+            cam.position.y += (y - cam.position.y) * Math.min(1, dt * 5);
+            if (Math.hypot(cam.position.x - P.x, cam.position.z - P.z) > 3)
+                cam.position.set(P.x, y, P.z);
+            if (Math.abs(cam.fov - 66) > 0.1) {
+                cam.fov += (66 - cam.fov) * k;
+                cam.updateProjectionMatrix();
+            }
+            cam.rotation.set(P.pit, P.yaw, 0);
+            this.e.me().visible = false;
+            return true;
+        }
+        const to = this.rest === 'sit' ? [this.X(x + 0.2), 1.12, this.Z(z + 0.2)] : [this.X(x), 0.68 + Math.sin(T * 1.2) * 0.006, this.Z(z - 0.62)];
         cam.position.x += (to[0] - cam.position.x) * k;
         cam.position.y += (to[1] - cam.position.y) * k;
         cam.position.z += (to[2] - cam.position.z) * k;
@@ -1239,10 +1386,76 @@ class DetoxCenter {
             pl[i].intensity = v;
         } };
         set(0, 3.1, 2.3, 13 * k * (this.rest === 'sleep' ? 0.45 : 1));
-        set(1, 4.3, 6, 11);
-        set(2, 9.4, 6, 9);
+        set(1, 4.3, 6, this.out ? 8 : 11);
+        set(2, 9.3, 6.35, 6.5);
+        if (!pl[2] && this.out && this.e.P.x > this.X(6))
+            set(0, 9.3, 6.35, 7);
     }
     // ---------- zwolnienie ----------
+    /** 0 w środku, 1 na zewnątrz: silnik rozjaśnia światło otoczenia za drzwiami. */
+    get outdoors() { return this.inside && this.out ? Math.max(0, Math.min(1, (this.e.P.x - this.X(10.6)) / 2.2)) : 0; }
+    /** Droga przez salę między pryczami: przeszukiwanie siatki co 20 cm, potem skracanie prostymi. */
+    route(x0, z0, x1, z1) {
+        const q = 0.2, W0 = 32, H0 = 25, free = (x, z) => { const c = collide(this.X(x), this.Z(z), 0.2); return Math.hypot(c[0] - this.X(x), c[1] - this.Z(z)) < 0.03; }, id = (i, k) => k * W0 + i, from = new Map();
+        const si = Math.round(x0 / q), sk = Math.round(z0 / q), ei = Math.round(x1 / q), ek = Math.round(z1 / q), Q = [[si, sk]];
+        from.set(id(si, sk), -1);
+        let ok = false;
+        while (Q.length) {
+            const [i, k] = Q.shift();
+            if (i === ei && k === ek) {
+                ok = true;
+                break;
+            }
+            for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+                const n = i + a, m = k + b;
+                if (n < 1 || m < 1 || n >= W0 || m >= H0 || from.has(id(n, m)) || !free(n * q, m * q))
+                    continue;
+                from.set(id(n, m), id(i, k));
+                Q.push([n, m]);
+            }
+        }
+        if (!ok)
+            return [[x0, z0], [x1, z1]];
+        const all = [];
+        for (let c = id(ei, ek); c >= 0; c = from.get(c))
+            all.unshift([c % W0 * q, Math.floor(c / W0) * q]);
+        all[0] = [x0, z0];
+        const see = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(l / 0.1); for (let i = 1; i < n; i++)
+            if (!free(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n))
+                return false; return true; };
+        const out = [all[0]];
+        let i = 0;
+        while (i < all.length - 1) {
+            let j = all.length - 1;
+            while (j > i + 1 && !see(all[i], all[j]))
+                j--;
+            out.push(all[j]);
+            i = j;
+        }
+        return out;
+    }
+    static len(p) { let l = 0; for (let i = 1; i < p.length; i++)
+        l += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return l; }
+    static at(p, s) { s = Math.max(0, s); for (let i = 1; i < p.length; i++) {
+        const l = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
+        if (s <= l && l > 0)
+            return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * s / l, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * s / l];
+        s -= l;
+    } return p[p.length - 1]; }
+    /** Pozycja na trasie ze ściętymi zakrętami. */
+    static soft(p, s, r) { let x = 0, z = 0; for (let k = -3; k <= 3; k++) {
+        const q = this.at(p, s + k * r);
+        x += q[0];
+        z += q[1];
+    } return [x / 7, z / 7]; }
+    look(x, z, y, dt, k = 3) {
+        const P = this.e.P, dx = this.X(x) - P.x, dz = this.Z(z) - P.z;
+        let q = Math.atan2(-dx, -dz) - P.yaw;
+        q = ((q + Math.PI) % 6.2832 + 6.2832) % 6.2832 - Math.PI;
+        const w = 1 - Math.exp(-dt * k);
+        P.yaw += q * w;
+        P.pit += (Math.atan2(y - 1.64, Math.max(0.4, Math.hypot(dx, dz))) - P.pit) * w;
+    }
     release() {
         const { G, P } = this.e, n = this.staff[0];
         if (this.out)
@@ -1253,72 +1466,156 @@ class DetoxCenter {
             this.settle(this.visitor);
             this.visitor = null;
         }
-        this.out = { t: -1, from: [P.x, P.z] };
+        const key = (e) => { const o = this.out, k = e.code; if (o && !o.talk && (e.type === 'pointerdown' || k === 'Space' || k === 'Enter' || k === 'KeyE'))
+            o.fast = 1; };
+        document.addEventListener('keydown', key);
+        document.addEventListener('pointerdown', key);
+        this.out = { ph: 'drzwi', t: 0, talk: 0, path: [], s: 0, v: 0, bob: 0, esc: [], fast: 0, signed: 0, from: [P.x - DetoxCenter.O[0], P.z - DetoxCenter.O[1]], off: () => { document.removeEventListener('keydown', key); document.removeEventListener('pointerdown', key); } };
         UI.det('00:00', 1, 1, 'none');
         this.open = 0;
+        this.exitOpen = 0;
         n.go = null;
-        n.g.position.set(this.X(4.35), 0, this.Z(5.35));
+        n.g.position.set(this.X(4.35), 0, this.Z(5.5));
         n.g.rotation.y = Math.PI;
-        n.g.pose = 'talk';
+        n.g.pose = 'idle';
+        this.e.setModal(1);
+        P.vx = P.vz = 0;
+        G.close();
         this.e.setModal(1);
         for (let i = 0; i < 3; i++)
             this.e.beep(1500 - i * 260, 0.05, 0.09, 'square', i * 0.13);
         this.e.puff(500, 0.25, 0.4);
-        const tx = PoliceDialogue.pick('staffOut'), go = () => { G.close(); this.e.setModal(1); this.out.t = 0; document.body.classList.add('cin'); };
-        setTimeout(() => { if (!this.out)
-            return; this.speak(n, tx, [{ t: 'Dziękuję. Było prawie jak w sanatorium.', f: () => { G.rel(n.id, 1); go(); } }, { t: 'Do widzenia. To znaczy, oby nie.', f: go }]); }, 900);
+        fun.say(n, 'Pobudka. Pan z pryczy pierwszej, zapraszam.');
     }
-    walkOut(dt) {
-        const o = this.out, P = this.e.P, dl = document.getElementById('dl');
-        if (o.t < 0) {
-            this.open = Math.min(1, this.open + dt * 1.1);
-            if (dl.hidden)
-                this.e.setModal(1);
-            const n = this.staff[0].g.position, a = Math.atan2(P.x - n.x, P.z - n.z);
-            let q = a - P.yaw;
-            q = ((q + Math.PI) % 6.2832 + 6.2832) % 6.2832 - Math.PI;
-            P.yaw += q * Math.min(1, dt * 2.4);
-            P.pit += (0 - P.pit) * dt * 3;
-            return;
+    /** Rozmowa w trakcie wypisu; zamknięcie jej w dowolny sposób popycha wypis dalej. */
+    ask(n, text, o) { const r = this.out; r.talk = 1; r.t = 0; n.g.pose = 'talk'; this.speak(n, text, o.map(q => ({ ...q, f: () => { q.f(); } }))); }
+    go(ph, path) { const o = this.out; this.e.G.close(); this.e.setModal(1); o.ph = ph; o.t = 0; o.talk = 0; o.s = 0; o.v = 0; o.fast = 0; o.path = path; }
+    caption(t, n) { const c = document.getElementById('cin'); c.textContent = t ? '„' + this.e.G.cz(t) + '”' : ''; if (t && n)
+        this.e.G.voice(n, t); }
+    /** Idzie po trasie: rusza i staje płynnie, patrzy półtora metra przed siebie. Zwraca prawdę u celu. */
+    follow(dt, eye) {
+        const o = this.out, P = this.e.P, L = DetoxCenter.len(o.path), left = L - o.s, max = 1.3 * (o.fast ? 2.3 : 1);
+        o.v = Math.min(o.v + dt * 1.9, max, Math.sqrt(Math.max(0.0004, 2 * 1.7 * left)) + 0.05);
+        const b0 = Math.floor(o.bob * 7.2 / Math.PI / 2 + 0.25);
+        o.s = Math.min(L, o.s + o.v * dt);
+        o.bob += dt * Math.max(0.3, o.v / 1.3);
+        if (Math.floor(o.bob * 7.2 / Math.PI / 2 + 0.25) !== b0 && o.v > 0.35)
+            this.e.snd.step(1);
+        const p = DetoxCenter.soft(o.path, o.s, Math.min(0.13, o.s / 3, left / 3));
+        P.x = this.X(p[0]);
+        P.z = this.Z(p[1]);
+        if (eye && left < 1.4)
+            this.look(eye[0], eye[1], eye[2], dt, 2.6);
+        else {
+            const a = DetoxCenter.at(o.path, o.s + 1.5);
+            if (Math.hypot(a[0] - p[0], a[1] - p[1]) > 0.25)
+                this.look(a[0], a[1], 1.5, dt, 3.2);
         }
-        this.e.setModal(1);
-        this.open = 1;
+        return left < 0.03;
+    }
+    /** Opiekun: czeka w progu, potem prowadzi dwa kroki przed tobą, a na końcu otwiera drzwi na zewnątrz. */
+    escort(dt, z, iw) {
+        const o = this.out, p = z.g.position, P = this.e.P, x = p.x - DetoxCenter.O[0], q = z.g.position.z - DetoxCenter.O[1];
+        let v = 0;
+        if (!o.talk || o.ph === 'lada')
+            while (o.esc.length && Math.hypot(o.esc[0][0] - x, o.esc[0][1] - q) < 0.12)
+                o.esc.shift();
+        const d = Math.hypot(p.x - P.x, p.z - P.z);
+        if (o.esc.length && (d < 2.7 || o.ph === 'wyjscie' || o.ph === 'lada')) {
+            const [ax, az] = o.esc[0], dx = ax - x, dz = az - q, l = Math.hypot(dx, dz) || 1;
+            v = Math.min(1.5 * (o.fast ? 2.3 : 1), 0.4 + l * 2);
+            p.x += dx / l * Math.min(l, v * dt);
+            p.z += dz / l * Math.min(l, v * dt);
+            z.g.pose = 'idle';
+            this.e.turn(z.g, Math.atan2(dx, dz), dt * 6);
+        }
+        else {
+            this.e.turn(z.g, Math.atan2(P.x - p.x, P.z - p.z), dt * 5);
+            if (!o.talk)
+                z.g.pose = 'idle';
+        }
+        animate(z.g, dt, v, this.e.T());
+        if (o.ph === 'lada' || o.ph === 'wyjscie')
+            this.e.turn(iw.g, Math.atan2(P.x - iw.g.position.x, P.z - iw.g.position.z), dt * 3);
+        if (o.ph === 'korytarz' && iw.g.pose === 'phone' && P.x > this.X(6.5))
+            iw.g.pose = 'idle';
+        animate(iw.g, dt, 0, this.e.T());
+    }
+    releaseTick(dt) {
+        const o = this.out, { G } = this.e, [z, iw] = this.staff, dl = document.getElementById('dl');
         o.t += dt;
-        const c = document.getElementById('cin');
-        if (o.t < dt * 2) {
-            const s = PoliceDialogue.pick('staffBye');
-            c.textContent = '„' + this.e.G.cz(s) + '”';
-            this.e.G.voice(this.staff[0], s);
+        if (!o.talk || dl.hidden)
+            this.e.setModal(1);
+        const lost = o.talk > 0 && dl.hidden && o.t > 0.6, zp = [z.g.position.x - DetoxCenter.O[0], z.g.position.z - DetoxCenter.O[1]];
+        if (o.ph === 'drzwi') {
+            const e = Math.min(1, Math.max(0, (this.open * 0.9 + dt * 0.75) / 0.9));
+            if (o.t > 0.35 || this.open > 0)
+                this.open = e;
+            this.look(zp[0] + (o.talk && innerWidth > innerHeight ? -0.5 : 0), zp[1], 1.55, dt, 2.4);
+            const go = () => { o.esc = [[4.9, 5.75], [6.6, 5.62], [8.1, 5.4], [10.75, 5.4]]; this.go('korytarz', this.route(o.from[0], o.from[1], 4.4, 3.8).concat([[4.35, 4.7], [4.4, 5.55], [5.2, 6.02], [7.2, 6.05], [9.25, 6.12]])); document.body.classList.add('cin'); this.caption(PoliceDialogue.pick('staffGo'), z); };
+            if (!o.talk && o.t > 1.7)
+                this.ask(z, PoliceDialogue.pick('staffOut'), [{ t: 'Dziękuję. Było prawie jak w sanatorium.', f: () => { G.rel(z.id, 1); go(); } }, { t: 'Do widzenia. To znaczy, oby nie.', f: go }]);
+            else if (lost)
+                go();
         }
-        const way = [[o.from[0], o.from[1]], [this.X(4.35), this.Z(3.9)], [this.X(4.35), this.Z(5.7)], [this.X(6), this.Z(6)], [this.X(11), this.Z(6)]];
-        let d = o.t * 1.65, i = 1;
-        for (; i < way.length; i++) {
-            const L = Math.hypot(way[i][0] - way[i - 1][0], way[i][1] - way[i - 1][1]);
-            if (d <= L) {
-                const k = d / (L || 1);
-                P.x = way[i - 1][0] + (way[i][0] - way[i - 1][0]) * k;
-                P.z = way[i - 1][1] + (way[i][1] - way[i - 1][1]) * k;
-                break;
+        else if (o.ph === 'korytarz') {
+            this.open = 1;
+            if (this.follow(dt, [9.25, 7.72, 1.5])) {
+                o.ph = 'lada';
+                o.t = 0;
+                o.v = 0;
+                document.body.classList.remove('cin');
+                this.caption('');
             }
-            d -= L;
         }
-        if (i < way.length) {
-            let q = Math.atan2(-(way[i][0] - way[i - 1][0]), -(way[i][1] - way[i - 1][1])) - P.yaw;
-            q = ((q + Math.PI) % 6.2832 + 6.2832) % 6.2832 - Math.PI;
-            P.yaw += q * Math.min(1, dt * 3);
-            if (Math.floor(o.t * 1.9) !== Math.floor((o.t - dt) * 1.9))
-                this.e.snd.step(1);
+        else if (o.ph === 'lada') {
+            this.open = Math.max(0, this.open - dt * 0.6);
+            this.look(o.talk === 1 && innerWidth > innerHeight ? 8.62 : 9.25, 7.72, o.signed ? 1.5 : 1.42, dt, 3);
+            const out = () => { o.signed = 2; z.g.pose = 'idle'; o.esc = [[11.35, 5.24]]; this.go('wyjscie', [[9.25, 6.12], [10.3, 6.05], [11.4, 6.01], [13.2, 6.01], [15.2, 6.25], [17.4, 6.5]]); document.body.classList.add('cin'); this.caption(PoliceDialogue.pick('staffBye'), Math.random() < 0.5 ? z : iw); };
+            const sign = () => { G.close(); this.e.setModal(1); o.talk = 2; o.t = 0; o.signed = 1; const S = G.S, d = this.d, it = Object.values(S.inv || {}).reduce((a, b) => a + (+b || 0), 0); UI.wypis({ who: CLS[S.cls].n, why: d.reason, hours: d.hours, p0: d.pro0, p1: Math.min(d.pro0, POLICE_CFG.detention.promileAfter), fee: d.fee, nr: d.nr, items: it, hour: this.e.hour() }, () => { if (this.out !== o || o.ph !== 'lada' || o.signed !== 1)
+                return; this.ask(iw, PoliceDialogue.pick('staffDone'), [{ t: 'Dziękuję pani. Miłego dyżuru.', f: () => { G.rel(iw.id, 2); out(); } }, { t: 'Do widzenia.', f: out }]); }); };
+            if (!o.talk && !o.signed && o.t > 0.7) {
+                iw.g.pose = 'talk';
+                this.ask(iw, PoliceDialogue.pick('staffDesk'), [{ t: 'Poproszę moje rzeczy.', ic: 'box', f: sign }, { t: 'Gdzie podpisać?', f: sign }]);
+            }
+            else if (lost)
+                o.signed ? out() : sign();
         }
-        if (i >= way.length || o.t > 9)
-            this.home();
+        else if (o.ph === 'wyjscie') {
+            this.exitOpen = Math.min(1, this.exitOpen + dt * (o.t > 0.5 ? 0.9 : 0));
+            if (o.t > 0.5 && o.t - dt <= 0.5) {
+                this.e.beep(880, 0.35, 0.05, 'square');
+                this.e.puff(420, 0.3, 0.35);
+            }
+            if (o.t < 0.8 && !o.fast) {
+                this.look(11.6, 5.9, 1.5, dt, 2.2);
+                return;
+            }
+            if (this.follow(dt, [23, 6.4, 1.3])) {
+                o.ph = 'bus';
+                o.t = 0;
+                this.caption('');
+                this.e.puff(160, 0.5, 0.35);
+                this.e.beep(330, 0.18, 0.07, 'square');
+                this.e.beep(330, 0.18, 0.07, 'square', 0.28);
+            }
+            if (this.outdoors >= 1 && o.s > 4.4)
+                this.exitOpen = Math.max(0, this.exitOpen - dt * 1.9);
+        }
+        else {
+            this.look(23, 6.4, 1.3, dt, 2.4);
+            if (o.t > (o.fast ? 0.2 : 1.5))
+                this.home();
+        }
     }
     home() {
         const { G, P } = this.e, s = G.S, d = this.d, c = POLICE_CFG.detention;
+        if (this.out)
+            this.out.off();
         this.out = null;
-        const st = this.timer;
         this.inside = false;
-        void st;
-        G.fade('Autobus do Starej Łubianki. Kierowca kiwa głową. On też tam kiedyś był.', () => {
+        this.e.setModal(1);
+        G.fade('Bus do Starej Łubianki. Kierowca kiwa głową. On też tam kiedyś był.', () => {
             s.t += 45;
             this.e.newday();
             s.pro = Math.min(s.pro || 0, c.promileAfter);
@@ -1331,11 +1628,17 @@ class DetoxCenter {
             this.leave();
             document.body.classList.remove('cin');
             document.getElementById('cin').textContent = '';
-            const h = W.places.przed;
+            const q = W.places.przed, near = ['przystanek', 'przystanek2'].map(k => W.places[k]).filter(v => v && Math.hypot(v[0] - q[0], v[1] - q[1]) < 90).sort((a, b) => Math.hypot(a[0] - q[0], a[1] - q[1]) - Math.hypot(b[0] - q[0], b[1] - q[1])), h = near[0] || [q[0], q[1] + 4];
             P.x = h[0];
-            P.z = h[1] + 1.5;
-            P.yaw = 0;
+            P.z = h[1];
+            P.yaw = Math.atan2(-(q[0] - h[0]), -(q[1] - h[1]));
             P.pit = 0;
+            {
+                const c0 = collide(P.x, P.z, 0.4);
+                P.x = c0[0];
+                P.z = c0[1];
+            }
+            P.vx = P.vz = 0;
             s.polT = s.t + 240;
             this.sys.rec.cd = s.t + 60;
             this.e.env();

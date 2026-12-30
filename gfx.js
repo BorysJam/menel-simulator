@@ -69,11 +69,11 @@ float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(nh(i)
 ${o.frag||''}
 float mv=nz(vWP.xz*.13+vWP.y*.21)*.6+nz(vWP.xz*.9+vWP.y*.7)*.4;diffuseColor.rgb*=.82+mv*.34;`).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
 float up=smoothstep(.3,.75,vWN.y);float pud=${o.puddle?'smoothstep(.56,.7,nz(vWP.xz*.32)*.7+nz(vWP.xz*1.4)*.3)':'0.'};
-diffuseColor.rgb*=1.-uWet*.38*up;roughnessFactor=mix(roughnessFactor,mix(roughnessFactor*.55,.04,pud),uWet*up);
+diffuseColor.rgb*=1.-uWet*.38*up;roughnessFactor=mix(roughnessFactor,roughnessFactor*.55,uWet*up);${o.puddle?'float film=smoothstep(.45,.95,uWet)*up;roughnessFactor=mix(roughnessFactor,.26+.12*nz(vWP.xz*2.3),film*.85);':''}roughnessFactor=mix(roughnessFactor,.04,pud*smoothstep(.12,.45,uWet)*up);
 float sn=clamp(up*${sn.toFixed(2)}*uSnow*1.6-(1.-mv)*.55*(1.-uSnow*.5),0.,1.);${o.tracks?'sn*=.35+.5*nz(vWP.xz*1.7);':''}
 diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.9,.95),sn);roughnessFactor=mix(roughnessFactor,.75,sn);`)
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-${o.puddle?'normal=normalize(mix(normal,normalize(vNormal),uWet*pud*up));':''}`);
+${o.puddle?'normal=normalize(mix(normal,normalize(vNormal),max(min(1.,uWet*2.5)*pud*up,film*.6)));':''}`);
   if(o.lisc||o.rant)s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_end>',o.lisc?SWIATLO.lisc(o.lisc):SWIATLO.rant(o.rant))};
   m.customProgramCacheKey=()=>JSON.stringify([o.lisc,o.rant,sn,sway,o.swayFrom,o.puddle,o.tracks,(o.frag||'').length]);return m}
 function std(tex,scale,o={},p){const q={roughness:.9,metalness:0,vertexColors:true,...o};if(tex){for(const k in tex){const t=tex[k].clone();t.repeat.set(1/scale,1/scale);t.needsUpdate=true;q[k]=t}q.normalScale=new THREE.Vector2(o.nk||1,o.nk||1);delete q.nk}return patch(new THREE.MeshStandardMaterial(q),p)}
@@ -96,7 +96,7 @@ function buildMats(q){
  const tl=makeTex(256,(u,v)=>{const a=u*4%1,b=v*4%1,j=Math.min(a,b,1-a,1-b)<.02,n=fbm(u,v,8);return j?[.45,.44,.42,0]:[.74+n*.08,.72+n*.08,.67+n*.08,1]},1);
  const po=q=>({polygonOffset:true,polygonOffsetFactor:-q,polygonOffsetUnits:-q*2});
  M.asphalt=std(asp,4,{color:0xb4b2ae,...po(4)},{puddle:1,snow:.8,tracks:1});M.street=std(asp,3,{color:0xc6c3bc,...po(3)},{puddle:1,snow:.85,tracks:1});M.paving=std(pav,1.05,{nk:.7,...po(2)},{puddle:1,snow:.95,tracks:1});
- M.dirtroad=std(dir,3,{...po(1)},{puddle:1});M.gravel=std(grv,2.6,{nk:.8,...po(2)},{puddle:1,snow:.9,tracks:1});M.plaster=std(pla,2.2,{nk:.22});M.brick=std(bri,1.05,{nk:.6});M.tile=std(til,2.4,{side:2});M.metal=std(met,1.5,{roughness:.5,metalness:.35,side:2});
+ M.dirtroad=std(dir,3,{...po(1)},{puddle:1});M.gravel=std(grv,2.6,{color:0xb6b1a8,nk:.8,...po(2)},{puddle:1,snow:.9,tracks:1});M.plaster=std(pla,2.2,{nk:.22});M.brick=std(bri,1.05,{nk:.6});M.tile=std(til,2.4,{side:2});M.metal=std(met,1.5,{roughness:.5,metalness:.35,side:2});
  M.concrete=std(con,2.5,{nk:.35});M.wood=std(woo,1.2);M.white=std(null,1,{roughness:.55});M.paint=std(null,1,{roughness:.35,metalness:.2});M.bark=std(bar,1);M.floor=std(tl,2.4,{roughness:.35},{snow:0});M.inner=std(pla,3,{nk:.12},{snow:0});{const N=G3.q>0?512:256,ct=makeTex(N,(u,v)=>{const w1=fbm(u,v,3,3),w2=fbm(u+.37,v+.11,4,3),a=u*4+v*2+(w1-.5)*3.2,b=u*3-v*4+(w2-.5)*3.4,r1=(.5+.5*Math.cos(a*Math.PI*2))**2*vnoise(u*3,v*3,3),r2=(.5+.5*Math.cos(b*Math.PI*2))**2*vnoise(u*4+.5,v*4,4),we=(Math.sin(u*N*.785*2)*Math.sin(v*N*.785*2))*.5+.5,f=.84+w1*.2+we*.05-(r1+r2)*.07;return[f,f,f,(r1+r2)*.17+w1*.12+we*.02]},1.5);M.coat=std(ct,1,{roughness:.9,nk:.85},{snow:0});M.hairT=makeTex(128,(u,v)=>{const s=vnoise(u*48,v*3,48)*.6+vnoise(u*24,v*2,24)*.4,k=.62+s*.62;return[k,k,k,s*.5]},2)}M.cloth=std(cor,.2,{roughness:.88,nk:.5},{snow:.0});M.steel=std(null,1,{roughness:.3,metalness:.8,color:0xb8bcc0});
  // okna
  const wc=document.createElement('canvas');wc.width=512;wc.height=128;const x=wc.getContext('2d'),ec=document.createElement('canvas');ec.width=512;ec.height=128;const y=ec.getContext('2d');y.fillRect(0,0,512,128);
