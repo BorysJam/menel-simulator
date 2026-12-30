@@ -68,6 +68,7 @@ git push -u origin main
 | `klasyki.js` | znane hasła wplecione w sytuacje, kolekcja klasyków, stos kartonów |
 | `style.js` | style walki, postawy, charaktery ludzi i zachowanie świadków |
 | `dom18.js` | dom z płaskim dachem przy Polnej: bryła, granitowy płot, ogród |
+| `odpaly.js` | losowe odpały mieszkańców: tańce, czapka na wietrze, pociąg, kura i inne |
 | `uzywki.js`, `fx.js` | picie i palenie, dym, kurz i iskry |
 | `dzwiek.js`, `dzwieki.js` | odtwarzanie dźwięków i same próbki |
 | `trojka.js`, `postacie/` | Walenty, Fikoł i Baryła: dialogi, profile JSON, nagrania i porównanie głosów |
